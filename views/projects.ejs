@@ -1,39 +1,44 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- Primary Meta Tags -->
     <title>Dự Án - VinCode | Portfolio & Case Studies</title>
     <meta name="title" content="Dự Án - VinCode | Portfolio & Case Studies">
-    <meta name="description" content="Khám phá 200+ dự án tiêu biểu của VinCode. Từ website doanh nghiệp, ứng dụng mobile, chatbot AI đến giải pháp digital marketing đa ngành.">
-    <meta name="keywords" content="dự án VinCode, portfolio công nghệ, case study, website mẫu, app mobile mẫu, dự án phần mềm Việt Nam, IT project Vietnam">
+    <meta name="description"
+        content="Khám phá 200+ dự án tiêu biểu của VinCode. Từ website doanh nghiệp, ứng dụng mobile, chatbot AI đến giải pháp digital marketing đa ngành.">
+    <meta name="keywords"
+        content="dự án VinCode, portfolio công nghệ, case study, website mẫu, app mobile mẫu, dự án phần mềm Việt Nam, IT project Vietnam">
     <meta name="author" content="VinCode">
     <meta name="robots" content="index, follow">
     <meta name="language" content="Vietnamese">
     <link rel="canonical" href="https://vincode.xyz/projects">
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
     <link rel="apple-touch-icon" href="/assets/images/logo-vincode.png">
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://vincode.xyz/projects">
     <meta property="og:title" content="Dự Án - VinCode | Portfolio & Case Studies">
-    <meta property="og:description" content="Khám phá 200+ dự án tiêu biểu của VinCode. Từ website, app mobile đến chatbot AI và digital marketing.">
+    <meta property="og:description"
+        content="Khám phá 200+ dự án tiêu biểu của VinCode. Từ website, app mobile đến chatbot AI và digital marketing.">
     <meta property="og:image" content="https://vincode.xyz/assets/images/logo-vincode.png">
     <meta property="og:locale" content="vi_VN">
     <meta property="og:site_name" content="VinCode">
-    
+
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://vincode.xyz/projects">
     <meta property="twitter:title" content="Dự Án - VinCode | Portfolio & Case Studies">
-    <meta property="twitter:description" content="Khám phá 200+ dự án tiêu biểu của VinCode. Từ website, app mobile đến chatbot AI.">
+    <meta property="twitter:description"
+        content="Khám phá 200+ dự án tiêu biểu của VinCode. Từ website, app mobile đến chatbot AI.">
     <meta property="twitter:image" content="https://vincode.xyz/assets/images/logo-vincode.png">
-    
+
     <!-- Structured Data / Schema.org -->
     <script type="application/ld+json">
     {
@@ -49,394 +54,402 @@
         }
     }
     </script>
-    
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/styles/styles.css">
     <link rel="stylesheet" href="/styles/projects.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
+
 <body class="dark-header">
     <%- include('partials/header') %>
 
-    <main class="projects-page">
-        <!-- Hero Section -->
-        <section class="projects-hero">
-            <div class="hero-decoration">
-                <div class="hero-deco deco-1"></div>
-                <div class="hero-deco deco-2"></div>
-                <div class="hero-deco deco-3"></div>
-            </div>
-            <div class="container">
-                <div class="projects-hero-content">
-                    <div class="hero-left">
-                        <div class="section-label-wrap">
-                            <span class="label-icon"></span>
-                            <span class="section-label">DỰ ÁN TIÊU BIỂU</span>
-                        </div>
-                        <h1>Từ ý tưởng<br><span class="highlight">đến sản phẩm số</span></h1>
-                        <p class="hero-desc">Khám phá portfolio các dự án thành công của VinCode. Mỗi dự án là một câu chuyện về sự đổi mới và cam kết chất lượng.</p>
-                    </div>
-                    <div class="hero-right">
-                        <div class="stats-grid">
-                            <div class="stat-item">
-                                <span class="stat-number">200+</span>
-                                <span class="stat-label">Dự Án Hoàn Thành</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">5+</span>
-                                <span class="stat-label">Năm Kinh Nghiệm</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">100+</span>
-                                <span class="stat-label">Khách Hàng</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">98%</span>
-                                <span class="stat-label">Hài Lòng</span>
-                            </div>
-                        </div>
-                    </div>
+        <main class="projects-page">
+            <!-- Hero Section -->
+            <section class="projects-hero">
+                <div class="hero-decoration">
+                    <div class="hero-deco deco-1"></div>
+                    <div class="hero-deco deco-2"></div>
+                    <div class="hero-deco deco-3"></div>
                 </div>
-                
-                <!-- Filter Section -->
-                <div class="filter-section">
-                    <div class="filter-tabs">
-                        <button class="filter-tab active" data-filter="all">Tất Cả</button>
-                        <button class="filter-tab" data-filter="web">Website</button>
-                        <button class="filter-tab" data-filter="app">App Mobile</button>
-                        <button class="filter-tab" data-filter="software">Phần Mềm</button>
-                        <button class="filter-tab" data-filter="marketing">Marketing</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Grid -->
-        <section class="projects-grid-section">
-            <div class="container">
-                <div class="projects-masonry">
-                    <!-- Featured Project -->
-                    <div class="project-item featured" data-category="web">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80" alt="Hệ thống Quản lý Doanh nghiệp">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                <div class="container">
+                    <div class="projects-hero-content">
+                        <div class="hero-left">
+                            <div class="section-label-wrap">
+                                <span class="label-icon"></span>
+                                <span class="section-label">DỰ ÁN TIÊU BIỂU</span>
+                            </div>
+                            <h1>Từ ý tưởng<br><span class="highlight">đến sản phẩm số</span></h1>
+                            <p class="hero-desc">Khám phá portfolio các dự án thành công của VinCode. Mỗi dự án là một
+                                câu chuyện về sự đổi mới và cam kết chất lượng.</p>
+                        </div>
+                        <div class="hero-right">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-number">200+</span>
+                                    <span class="stat-label">Dự Án Hoàn Thành</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">5+</span>
+                                    <span class="stat-label">Năm Kinh Nghiệm</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">100+</span>
+                                    <span class="stat-label">Khách Hàng</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">98%</span>
+                                    <span class="stat-label">Hài Lòng</span>
                                 </div>
                             </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">WEB APP</span>
-                                    <span class="tag">ERP</span>
-                                </div>
-                                <h3>Hệ Thống Quản Lý Doanh Nghiệp ABC</h3>
-                                <p>Xây dựng hệ thống ERP toàn diện cho doanh nghiệp với 500+ nhân viên.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Regular Projects -->
-                    <div class="project-item" data-category="app">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80" alt="App Giao Hàng">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">MOBILE APP</span>
-                                    <span class="tag">FLUTTER</span>
-                                </div>
-                                <h3>App Giao Hàng FastShip</h3>
-                                <p>Ứng dụng giao hàng nhanh với tracking realtime và thanh toán online.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item" data-category="software">
-                        <a href="#" class="project-card blue-card">
-                            <div class="project-image geometric">
-                                <div class="geo-shapes">
-                                    <div class="geo-cube"></div>
-                                    <div class="geo-lines"></div>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag light">CHATBOT</span>
-                                    <span class="tag light">AI</span>
-                                </div>
-                                <h3>Chatbot AI Chăm Sóc Khách Hàng</h3>
-                                <p>Chatbot thông minh tích hợp GPT, tự động xử lý 80% yêu cầu khách hàng.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Quote Block -->
-                    <div class="quote-block">
-                        <div class="quote-content">
-                            <div class="quote-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21c0 1 0 1 1 1z"/>
-                                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
-                                </svg>
-                            </div>
-                            <h2>Mỗi dự án là một hành trình sáng tạo. Chúng tôi tự hào được đồng hành cùng khách hàng từ ý tưởng đến thành công_</h2>
                         </div>
                     </div>
 
-                    <div class="project-item" data-category="web">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Website Thương mại điện tử">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">ECOMMERCE</span>
-                                    <span class="tag">B2C</span>
-                                </div>
-                                <h3>Website Thương Mại ShopViet</h3>
-                                <p>Nền tảng thương mại điện tử với 10,000+ sản phẩm và thanh toán đa kênh.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item featured" data-category="marketing">
-                        <a href="#" class="project-card yellow-card">
-                            <div class="project-image brand-showcase">
-                                <span class="brand-logo">TechBrand</span>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag dark">BRANDING</span>
-                                    <span class="tag dark">MARKETING</span>
-                                </div>
-                                <h3>Bộ Nhận Diện TechBrand</h3>
-                                <p>Thiết kế bộ nhận diện thương hiệu hoàn chỉnh từ logo đến ấn phẩm.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item" data-category="app">
-                        <a href="#" class="project-card gradient-card">
-                            <div class="project-image gradient-bg">
-                                <div class="gradient-pattern"></div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag light">HEALTHCARE</span>
-                                    <span class="tag light">APP</span>
-                                </div>
-                                <h3>App Y Tế MedCare</h3>
-                                <p>Ứng dụng đặt lịch khám bệnh và tư vấn sức khỏe online.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item" data-category="web">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Website Bất động sản">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">REAL ESTATE</span>
-                                    <span class="tag">WEB</span>
-                                </div>
-                                <h3>Website Bất Động Sản HomeViet</h3>
-                                <p>Nền tảng đăng tin và tìm kiếm bất động sản với bản đồ tương tác.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item" data-category="software">
-                        <a href="#" class="project-card dark-card">
-                            <div class="project-image dark-bg">
-                                <div class="dark-pattern"></div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag light">HRM</span>
-                                    <span class="tag light">SAAS</span>
-                                </div>
-                                <h3>Phần Mềm Quản Lý Nhân Sự</h3>
-                                <p>Hệ thống HRM toàn diện: chấm công, tính lương, đánh giá KPI.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item" data-category="marketing">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80" alt="Digital Marketing">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">SEO</span>
-                                    <span class="tag">ADS</span>
-                                </div>
-                                <h3>Chiến Dịch Marketing FoodMart</h3>
-                                <p>Tăng 300% traffic và 150% doanh số trong 6 tháng.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item featured" data-category="web">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80" alt="Hệ thống Giáo dục">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">EDUCATION</span>
-                                    <span class="tag">LMS</span>
-                                </div>
-                                <h3>Hệ Thống E-Learning EduViet</h3>
-                                <p>Nền tảng học trực tuyến với 50,000+ học viên và 500+ khóa học.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item" data-category="app">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="App IoT">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">IOT</span>
-                                    <span class="tag">SMART HOME</span>
-                                </div>
-                                <h3>App Điều Khiển Nhà Thông Minh</h3>
-                                <p>Ứng dụng điều khiển thiết bị IoT trong nhà qua smartphone.</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="project-item" data-category="software">
-                        <a href="#" class="project-card">
-                            <div class="project-image">
-                                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="CRM System">
-                                <div class="project-overlay">
-                                    <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <div class="project-tags">
-                                    <span class="tag">CRM</span>
-                                    <span class="tag">AUTOMATION</span>
-                                </div>
-                                <h3>Hệ Thống CRM SalesForce</h3>
-                                <p>CRM tích hợp automation, quản lý lead và báo cáo thông minh.</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Load More -->
-                <div class="load-more-wrap">
-                    <button class="load-more-btn">
-                        <span>Xem Thêm Dự Án</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 5v14M5 12l7 7 7-7"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="projects-cta">
-            <div class="cta-decoration">
-                <div class="cta-deco deco-left"></div>
-                <div class="cta-deco deco-center-1"></div>
-                <div class="cta-deco deco-center-2"></div>
-                <div class="cta-deco deco-right"></div>
-            </div>
-            <div class="container">
-                <div class="cta-content-wrap">
-                    <div class="cta-text">
-                        <div class="section-label-wrap">
-                            <span class="label-icon white"></span>
-                            <span class="section-label white">BẮT ĐẦU DỰ ÁN</span>
+                    <!-- Filter Section -->
+                    <div class="filter-section">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">Tất Cả</button>
+                            <button class="filter-tab" data-filter="web">Website</button>
+                            <button class="filter-tab" data-filter="app">App Mobile</button>
+                            <button class="filter-tab" data-filter="software">Phần Mềm</button>
+                            <button class="filter-tab" data-filter="marketing">Marketing</button>
                         </div>
-                        <h2>Bạn có ý tưởng?<br>Chúng tôi biến nó thành hiện thực!</h2>
-                        <p>Hãy chia sẻ ý tưởng của bạn, đội ngũ VinCode sẵn sàng tư vấn và đồng hành cùng bạn.</p>
                     </div>
-                    <div class="cta-actions">
-                        <a href="/contact" class="cta-btn primary">
-                            Liên Hệ Tư Vấn
-                            <span class="btn-arrow">↗</span>
-                        </a>
-                        <a href="tel:0925464646" class="cta-btn secondary">
+                </div>
+            </section>
+
+            <!-- Projects Grid -->
+            <section class="projects-grid-section">
+                <div class="container">
+                    <div class="projects-masonry">
+                        <!-- Featured Project -->
+                        <div class="project-item featured" data-category="web">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/projects/web-pro.jpg" alt="Hệ thống Quản lý Doanh nghiệp">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">WEB APP</span>
+                                        <span class="tag">ERP</span>
+                                    </div>
+                                    <h3>Hệ Thống Quản Lý Doanh Nghiệp ABC</h3>
+                                    <p>Xây dựng hệ thống ERP toàn diện cho doanh nghiệp với 500+ nhân viên.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Regular Projects -->
+                        <div class="project-item" data-category="app">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/projects/mobile-app.jpg" alt="App Giao Hàng">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">MOBILE APP</span>
+                                        <span class="tag">FLUTTER</span>
+                                    </div>
+                                    <h3>App Giao Hàng FastShip</h3>
+                                    <p>Ứng dụng giao hàng nhanh với tracking realtime và thanh toán online.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item" data-category="software">
+                            <a href="#" class="project-card blue-card">
+                                <div class="project-image geometric">
+                                    <div class="geo-shapes">
+                                        <div class="geo-cube"></div>
+                                        <div class="geo-lines"></div>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag light">CHATBOT</span>
+                                        <span class="tag light">AI</span>
+                                    </div>
+                                    <h3>Chatbot AI Chăm Sóc Khách Hàng</h3>
+                                    <p>Chatbot thông minh tích hợp GPT, tự động xử lý 80% yêu cầu khách hàng.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Quote Block -->
+                        <div class="quote-block">
+                            <div class="quote-content">
+                                <div class="quote-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21c0 1 0 1 1 1z" />
+                                        <path
+                                            d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+                                    </svg>
+                                </div>
+                                <h2>Mỗi dự án là một hành trình sáng tạo. Chúng tôi tự hào được đồng hành cùng khách
+                                    hàng từ ý tưởng đến thành công_</h2>
+                            </div>
+                        </div>
+
+                        <div class="project-item" data-category="web">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/projects/ecommerce.jpg" alt="Website Thương mại điện tử">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">ECOMMERCE</span>
+                                        <span class="tag">B2C</span>
+                                    </div>
+                                    <h3>Website Thương Mại ShopViet</h3>
+                                    <p>Nền tảng thương mại điện tử với 10,000+ sản phẩm và thanh toán đa kênh.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item featured" data-category="marketing">
+                            <a href="#" class="project-card yellow-card">
+                                <div class="project-image brand-showcase">
+                                    <span class="brand-logo">TechBrand</span>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag dark">BRANDING</span>
+                                        <span class="tag dark">MARKETING</span>
+                                    </div>
+                                    <h3>Bộ Nhận Diện TechBrand</h3>
+                                    <p>Thiết kế bộ nhận diện thương hiệu hoàn chỉnh từ logo đến ấn phẩm.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item" data-category="app">
+                            <a href="#" class="project-card gradient-card">
+                                <div class="project-image gradient-bg">
+                                    <div class="gradient-pattern"></div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag light">HEALTHCARE</span>
+                                        <span class="tag light">APP</span>
+                                    </div>
+                                    <h3>App Y Tế MedCare</h3>
+                                    <p>Ứng dụng đặt lịch khám bệnh và tư vấn sức khỏe online.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item" data-category="web">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/projects/real-estate.jpg" alt="Website Bất động sản">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">REAL ESTATE</span>
+                                        <span class="tag">WEB</span>
+                                    </div>
+                                    <h3>Website Bất Động Sản HomeViet</h3>
+                                    <p>Nền tảng đăng tin và tìm kiếm bất động sản với bản đồ tương tác.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item" data-category="software">
+                            <a href="#" class="project-card dark-card">
+                                <div class="project-image dark-bg">
+                                    <div class="dark-pattern"></div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag light">HRM</span>
+                                        <span class="tag light">SAAS</span>
+                                    </div>
+                                    <h3>Phần Mềm Quản Lý Nhân Sự</h3>
+                                    <p>Hệ thống HRM toàn diện: chấm công, tính lương, đánh giá KPI.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item" data-category="marketing">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/insights/marketing-strategy.jpg" alt="Digital Marketing">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">SEO</span>
+                                        <span class="tag">ADS</span>
+                                    </div>
+                                    <h3>Chiến Dịch Marketing FoodMart</h3>
+                                    <p>Tăng 300% traffic và 150% doanh số trong 6 tháng.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item featured" data-category="web">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/projects/education.jpg" alt="Hệ thống Giáo dục">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">EDUCATION</span>
+                                        <span class="tag">LMS</span>
+                                    </div>
+                                    <h3>Hệ Thống E-Learning EduViet</h3>
+                                    <p>Nền tảng học trực tuyến với 50,000+ học viên và 500+ khóa học.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item" data-category="app">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/projects/iot.jpg" alt="App IoT">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">IOT</span>
+                                        <span class="tag">SMART HOME</span>
+                                    </div>
+                                    <h3>App Điều Khiển Nhà Thông Minh</h3>
+                                    <p>Ứng dụng điều khiển thiết bị IoT trong nhà qua smartphone.</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="project-item" data-category="software">
+                            <a href="#" class="project-card">
+                                <div class="project-image">
+                                    <img src="/assets/images/projects/outsourcing.jpg" alt="CRM System">
+                                    <div class="project-overlay">
+                                        <span class="view-project">Xem Chi Tiết <span class="arrow">↗</span></span>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="tag">CRM</span>
+                                        <span class="tag">AUTOMATION</span>
+                                    </div>
+                                    <h3>Hệ Thống CRM SalesForce</h3>
+                                    <p>CRM tích hợp automation, quản lý lead và báo cáo thông minh.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Load More -->
+                    <div class="load-more-wrap">
+                        <button class="load-more-btn">
+                            <span>Xem Thêm Dự Án</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                                <path d="M12 5v14M5 12l7 7 7-7" />
                             </svg>
-                            0925 46 46 46
-                        </a>
+                        </button>
                     </div>
                 </div>
-            </div>
-        </section>
-    </main>
+            </section>
 
-    <%- include('partials/footer') %>
+            <!-- CTA Section -->
+            <section class="projects-cta">
+                <div class="cta-decoration">
+                    <div class="cta-deco deco-left"></div>
+                    <div class="cta-deco deco-center-1"></div>
+                    <div class="cta-deco deco-center-2"></div>
+                    <div class="cta-deco deco-right"></div>
+                </div>
+                <div class="container">
+                    <div class="cta-content-wrap">
+                        <div class="cta-text">
+                            <div class="section-label-wrap">
+                                <span class="label-icon white"></span>
+                                <span class="section-label white">BẮT ĐẦU DỰ ÁN</span>
+                            </div>
+                            <h2>Bạn có ý tưởng?<br>Chúng tôi biến nó thành hiện thực!</h2>
+                            <p>Hãy chia sẻ ý tưởng của bạn, đội ngũ VinCode sẵn sàng tư vấn và đồng hành cùng bạn.</p>
+                        </div>
+                        <div class="cta-actions">
+                            <a href="/contact" class="cta-btn primary">
+                                Liên Hệ Tư Vấn
+                                <span class="btn-arrow">↗</span>
+                            </a>
+                            <a href="tel:0925464646" class="cta-btn secondary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                                </svg>
+                                0925 46 46 46
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
 
-    <script src="/scripts/script.js"></script>
-    <script>
-        // Filter functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const filterTabs = document.querySelectorAll('.filter-tab');
-            const projectItems = document.querySelectorAll('.project-item');
-            
-            filterTabs.forEach(tab => {
-                tab.addEventListener('click', function() {
-                    filterTabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    const filter = this.dataset.filter;
-                    
-                    projectItems.forEach(item => {
-                        if (filter === 'all' || item.dataset.category === filter) {
-                            item.style.display = 'block';
-                            item.style.animation = 'fadeInUp 0.5s ease forwards';
-                        } else {
-                            item.style.display = 'none';
-                        }
+        <%- include('partials/footer') %>
+
+            <script src="/scripts/script.js"></script>
+            <script>
+                // Filter functionality
+                document.addEventListener('DOMContentLoaded', function () {
+                    const filterTabs = document.querySelectorAll('.filter-tab');
+                    const projectItems = document.querySelectorAll('.project-item');
+
+                    filterTabs.forEach(tab => {
+                        tab.addEventListener('click', function () {
+                            filterTabs.forEach(t => t.classList.remove('active'));
+                            this.classList.add('active');
+
+                            const filter = this.dataset.filter;
+
+                            projectItems.forEach(item => {
+                                if (filter === 'all' || item.dataset.category === filter) {
+                                    item.style.display = 'block';
+                                    item.style.animation = 'fadeInUp 0.5s ease forwards';
+                                } else {
+                                    item.style.display = 'none';
+                                }
+                            });
+                        });
                     });
+
+                    const loadMoreBtn = document.querySelector('.load-more-btn');
+                    if (loadMoreBtn) {
+                        loadMoreBtn.addEventListener('click', function () {
+                            this.innerHTML = '<span>Đang tải...</span>';
+                            setTimeout(() => {
+                                this.innerHTML = '<span>Đã hiển thị tất cả</span>';
+                                this.disabled = true;
+                            }, 1000);
+                        });
+                    }
                 });
-            });
-            
-            const loadMoreBtn = document.querySelector('.load-more-btn');
-            if (loadMoreBtn) {
-                loadMoreBtn.addEventListener('click', function() {
-                    this.innerHTML = '<span>Đang tải...</span>';
-                    setTimeout(() => {
-                        this.innerHTML = '<span>Đã hiển thị tất cả</span>';
-                        this.disabled = true;
-                    }, 1000);
-                });
-            }
-        });
-    </script>
+            </script>
 </body>
+
 </html>

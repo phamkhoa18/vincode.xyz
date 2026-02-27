@@ -14,43 +14,43 @@ function initCarousel() {
     const track = document.querySelector('.carousel-track');
     const prevBtn = document.querySelector('.carousel-btn.prev');
     const nextBtn = document.querySelector('.carousel-btn.next');
-    
+
     if (!track || !prevBtn || !nextBtn) return;
-    
+
     const slideWidth = 374; // slide width + gap
     let currentPosition = 0;
-    
+
     function updateCarousel() {
         track.scrollTo({
             left: currentPosition,
             behavior: 'smooth'
         });
     }
-    
+
     function getMaxScroll() {
         return track.scrollWidth - track.clientWidth;
     }
-    
+
     prevBtn.addEventListener('click', () => {
         currentPosition = Math.max(0, currentPosition - slideWidth);
         updateCarousel();
     });
-    
+
     nextBtn.addEventListener('click', () => {
         currentPosition = Math.min(getMaxScroll(), currentPosition + slideWidth);
         updateCarousel();
     });
-    
+
     // Update button states on scroll
     track.addEventListener('scroll', () => {
         currentPosition = track.scrollLeft;
         prevBtn.style.opacity = currentPosition <= 0 ? '0.5' : '1';
         nextBtn.style.opacity = currentPosition >= getMaxScroll() ? '0.5' : '1';
     });
-    
+
     // Auto-play carousel (optional)
     let autoplayInterval;
-    
+
     function startAutoplay() {
         autoplayInterval = setInterval(() => {
             if (currentPosition >= getMaxScroll()) {
@@ -61,15 +61,15 @@ function initCarousel() {
             updateCarousel();
         }, 5000);
     }
-    
+
     function stopAutoplay() {
         clearInterval(autoplayInterval);
     }
-    
+
     // Pause autoplay on hover
     track.addEventListener('mouseenter', stopAutoplay);
     track.addEventListener('mouseleave', startAutoplay);
-    
+
     // Start autoplay
     startAutoplay();
 }
@@ -78,32 +78,41 @@ function initCarousel() {
 function initProjectsCarousel() {
     const track = document.querySelector('.projects-scroll-track');
     if (!track) return;
-    
-    // Drag scroll functionality
+
     let isDown = false;
     let startX;
     let scrollLeft;
-    
+    let autoScrollPaused = false;
+    let rafId = null;
+
+    // Mouse Events
     track.addEventListener('mousedown', (e) => {
         isDown = true;
         track.classList.add('dragging');
         startX = e.pageX - track.offsetLeft;
         scrollLeft = track.scrollLeft;
-        stopAutoScroll();
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto'; // Instant scroll while dragging
+        autoScrollPaused = true;
     });
-    
+
     track.addEventListener('mouseleave', () => {
+        if (!isDown) return;
         isDown = false;
         track.classList.remove('dragging');
-        startAutoScroll();
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
+        autoScrollPaused = false;
     });
-    
+
     track.addEventListener('mouseup', () => {
         isDown = false;
         track.classList.remove('dragging');
-        startAutoScroll();
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
+        autoScrollPaused = false;
     });
-    
+
     track.addEventListener('mousemove', (e) => {
         if (!isDown) return;
         e.preventDefault();
@@ -111,73 +120,59 @@ function initProjectsCarousel() {
         const walk = (x - startX) * 2;
         track.scrollLeft = scrollLeft - walk;
     });
-    
-    // Touch events for mobile
-    track.addEventListener('touchstart', (e) => {
-        startX = e.touches[0].pageX - track.offsetLeft;
-        scrollLeft = track.scrollLeft;
-        stopAutoScroll();
+
+    // Touch Handling - Let native scroll handle it, but pause auto-scroll
+    track.addEventListener('touchstart', () => {
+        autoScrollPaused = true;
+        track.style.scrollBehavior = 'smooth';
     }, { passive: true });
-    
-    track.addEventListener('touchmove', (e) => {
-        const x = e.touches[0].pageX - track.offsetLeft;
-        const walk = (x - startX) * 2;
-        track.scrollLeft = scrollLeft - walk;
-    }, { passive: true });
-    
+
     track.addEventListener('touchend', () => {
-        startAutoScroll();
-    });
-    
-    // Auto-scroll functionality
-    let autoScrollInterval;
-    const scrollSpeed = 0.5; // pixels per frame
+        // Small delay before resuming auto-scroll
+        setTimeout(() => {
+            if (!isDown) autoScrollPaused = false;
+        }, 2000);
+    }, { passive: true });
+
+    // Auto-scroll logic using RequestAnimationFrame for silk-smoothness
     let scrollDirection = 1;
-    
-    function autoScroll() {
-        const maxScroll = track.scrollWidth - track.clientWidth;
-        
-        // Disable smooth scrolling for auto-scroll
-        track.style.scrollBehavior = 'auto';
-        track.scrollLeft += scrollSpeed * scrollDirection;
-        
-        // Reverse direction at ends
-        if (track.scrollLeft >= maxScroll - 1) {
-            scrollDirection = -1;
-        } else if (track.scrollLeft <= 1) {
-            scrollDirection = 1;
+    const scrollSpeed = 0.5;
+
+    function step() {
+        if (!autoScrollPaused && !isDown) {
+            const maxScroll = track.scrollWidth - track.clientWidth;
+
+            // Only auto-scroll if content overflows
+            if (maxScroll > 0) {
+                track.scrollLeft += scrollSpeed * scrollDirection;
+
+                if (track.scrollLeft >= maxScroll - 1) {
+                    scrollDirection = -1;
+                } else if (track.scrollLeft <= 1) {
+                    scrollDirection = 1;
+                }
+            }
         }
+        rafId = requestAnimationFrame(step);
     }
-    
-    function startAutoScroll() {
-        if (!autoScrollInterval) {
-            autoScrollInterval = setInterval(autoScroll, 16); // ~60fps
-        }
-    }
-    
-    function stopAutoScroll() {
-        if (autoScrollInterval) {
-            clearInterval(autoScrollInterval);
-            autoScrollInterval = null;
-            // Re-enable smooth scrolling for user interactions
-            track.style.scrollBehavior = 'smooth';
-        }
-    }
-    
-    // Start auto-scroll
-    startAutoScroll();
-    
-    // Pause on hover
-    track.addEventListener('mouseenter', stopAutoScroll);
+
+    // Start the loop
+    rafId = requestAnimationFrame(step);
+
+    // Hover detection for Desktop
+    track.addEventListener('mouseenter', () => {
+        autoScrollPaused = true;
+    });
+
     track.addEventListener('mouseleave', () => {
-        if (!isDown) startAutoScroll();
+        if (!isDown) autoScrollPaused = false;
     });
 }
 
 // Scroll Reveal Animation
 function initScrollReveal() {
     const revealElements = document.querySelectorAll('.section-title, .about-right, .service-card, .insight-card, .partner-logo');
-    
+
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -190,7 +185,7 @@ function initScrollReveal() {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     });
-    
+
     revealElements.forEach((el, index) => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
@@ -205,47 +200,47 @@ function initMobileMenu() {
     const mobileMenu = document.querySelector('.mobile-menu');
     const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
     const mobileMenuClose = document.querySelector('.mobile-menu-close');
-    
+
     if (!menuToggle) return;
-    
+
     let isOpen = false;
-    
+
     // Toggle menu function
     function toggleMenu(open) {
         isOpen = open;
         menuToggle.classList.toggle('active', isOpen);
-        
+
         if (mobileMenu) {
             mobileMenu.classList.toggle('active', isOpen);
         }
-        
+
         if (mobileMenuOverlay) {
             mobileMenuOverlay.classList.toggle('active', isOpen);
         }
-        
+
         // Toggle body scroll lock
         document.body.classList.toggle('menu-open', isOpen);
     }
-    
+
     // Open menu on toggle click
     menuToggle.addEventListener('click', () => {
         toggleMenu(!isOpen);
     });
-    
+
     // Close menu on close button click
     if (mobileMenuClose) {
         mobileMenuClose.addEventListener('click', () => {
             toggleMenu(false);
         });
     }
-    
+
     // Close menu on overlay click
     if (mobileMenuOverlay) {
         mobileMenuOverlay.addEventListener('click', () => {
             toggleMenu(false);
         });
     }
-    
+
     // Close menu on link click
     if (mobileMenu) {
         const menuLinks = mobileMenu.querySelectorAll('a');
@@ -258,14 +253,14 @@ function initMobileMenu() {
             });
         });
     }
-    
+
     // Close menu on escape key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && isOpen) {
             toggleMenu(false);
         }
     });
-    
+
     // Handle window resize - close menu if resizing to desktop
     window.addEventListener('resize', () => {
         if (window.innerWidth > 768 && isOpen) {
@@ -277,18 +272,18 @@ function initMobileMenu() {
 // Smooth Scroll for anchor links
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
             if (href === '#') return;
-            
+
             e.preventDefault();
             const target = document.querySelector(href);
-            
+
             if (target) {
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                
+
                 window.scrollTo({
                     top: offsetPosition,
                     behavior: 'smooth'
@@ -302,45 +297,45 @@ function initSmoothScroll() {
 function initHeaderScroll() {
     const header = document.querySelector('.header');
     let lastScroll = 0;
-    
+
     window.addEventListener('scroll', () => {
         const currentScroll = window.pageYOffset;
-        
+
         // Add scrolled class for background change
         if (currentScroll > 50) {
             header.classList.add('scrolled');
         } else {
             header.classList.remove('scrolled');
         }
-        
+
         // Add shadow on scroll
         if (currentScroll > 10) {
             header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
         } else {
             header.style.boxShadow = 'none';
         }
-        
+
         // Hide/show header on scroll direction
         if (currentScroll > lastScroll && currentScroll > 300) {
             header.style.transform = 'translateY(-100%)';
         } else {
             header.style.transform = 'translateY(0)';
         }
-        
+
         lastScroll = currentScroll;
     });
-    
+
     // Add transition for smooth hide/show
     header.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease';
 }
 
 // Service cards hover effect
 document.querySelectorAll('.service-card').forEach(card => {
-    card.addEventListener('mouseenter', function() {
+    card.addEventListener('mouseenter', function () {
         this.querySelector('.service-expand').style.transform = 'rotate(45deg)';
     });
-    
-    card.addEventListener('mouseleave', function() {
+
+    card.addEventListener('mouseleave', function () {
         this.querySelector('.service-expand').style.transform = 'rotate(0deg)';
     });
 });
@@ -368,7 +363,7 @@ window.addEventListener('scroll', () => {
 function animateCounter(element, target, duration = 2000) {
     let start = 0;
     const increment = target / (duration / 16);
-    
+
     function updateCounter() {
         start += increment;
         if (start < target) {
@@ -378,7 +373,7 @@ function animateCounter(element, target, duration = 2000) {
             element.textContent = target;
         }
     }
-    
+
     updateCounter();
 }
 
