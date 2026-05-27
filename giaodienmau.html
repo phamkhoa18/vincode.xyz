@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Hack" Gemini Miễn Phí Để Viết Bài Báo Khoa Học Chuẩn Giáo Sư - Premium Light Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-slide: #ffffff;
+            --bg-accent: #f8fafc;
+            --text-main: #334155;      
+            --text-heading: #0f172a;   
+            --brand-primary: #1e3a8a;  /* Deep Sapphire Blue */
+            --brand-teal: #0d9488;     /* Tech Emerald Teal */
+            --brand-gold: #b45309;     /* Deep Amber Gold */
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 4px 6px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Slide layout styles */
+        .presentation-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .slide-outer {
+            display: none; /* Controlled by JS in Slider Mode */
+            width: 100%;
+            height: 720px;
+            max-height: 90vh;
+            perspective: 1000px;
+        }
+
+        .slide-outer.active {
+            display: block;
+        }
+
+        /* Clean Light academic container theme */
+        .slide-container {
+            background: var(--bg-slide);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            padding: 40px 50px;
+            position: relative;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            overflow-y: auto;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        /* Top highlight accent bar on slides */
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-teal), var(--brand-gold));
+            z-index: 10;
+        }
+
+        /* Scroll mode overrides */
+        .scroll-mode .slide-outer {
+            display: block !important;
+            margin-bottom: 40px;
+            height: auto;
+            max-height: none;
+        }
+
+        .scroll-mode .slide-container {
+            height: auto;
+            min-height: 720px;
+        }
+
+        /* Custom typography and highlights */
+        .slide-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        .slide-title i {
+            color: var(--brand-teal);
+        }
+
+        /* Modern cards */
+        .card {
+            background-color: var(--bg-accent);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        /* Interactive customized prompt boxes with Copy button */
+        .prompt-box {
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            color: #1e293b;
+            line-height: 1.6;
+            max-height: 380px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Nice scrollbar for prompts */
+        .prompt-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .prompt-box::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .prompt-box::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        /* Success notification toast */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background-color: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Style for SVG illustrations */
+        .svg-container {
+            filter: drop-shadow(0 10px 15px rgba(15, 23, 42, 0.05));
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: white;
+            transition: transform 0.3s ease;
+        }
+
+        .svg-container:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="py-6 px-4 bg-slate-50">
+
+    <div class="max-width-1280 mx-auto mb-6 flex flex-wrap gap-4 items-center justify-between bg-white px-6 py-3 rounded-xl shadow-sm border border-slate-200">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-teal-50 rounded-lg flex items-center justify-center">
+                <i class="fa-solid fa-graduation-cap text-teal-600 text-xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-800 text-sm md:text-base">Màn hình Trình Chiếu Đào Tạo</h4>
+                <p class="text-xs text-slate-500">Tiến sĩ Nguyễn Thành Tô - Hệ thống AI Dr Pig</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <!-- Mode switcher -->
+            <div class="bg-slate-100 p-1 rounded-lg flex gap-1 text-xs font-semibold">
+                <button id="btn-mode-slider" class="px-3 py-1.5 rounded-md bg-white text-slate-800 shadow-sm flex items-center gap-1.5 transition-all" onclick="setMode('slider')">
+                    <i class="fa-solid fa-desktop"></i> Trình Chiếu
+                </button>
+                <button id="btn-mode-scroll" class="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition-all" onclick="setMode('scroll')">
+                    <i class="fa-solid fa-arrows-up-down"></i> Xem Cuộn
+                </button>
+            </div>
+
+            <!-- Fullscreen control -->
+            <button onclick="toggleFullscreen()" class="p-2 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-all" title="Toàn màn hình">
+                <i class="fa-solid fa-expand text-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="presentation-container" id="presentation-frame">
+        
+        <!-- ==================== SLIDE 1: COVER ==================== -->
+        <div class="slide-outer active" data-slide="1">
+            <div class="slide-container justify-center items-center text-center bg-gradient-to-br from-white via-slate-50 to-teal-50/20">
+                <div class="max-w-4xl flex flex-col items-center">
+                    <div class="bg-teal-50 text-teal-800 border border-teal-200 font-extrabold tracking-wider px-4 py-1.5 rounded-full text-xs uppercase mb-6 shadow-sm">
+                        ĐỘT PHÁ NGHIÊN CỨU KHOA HỌC CÙNG AI
+                    </div>
+                    <h1 class="font-serif text-slate-900 font-extrabold text-4xl md:text-5xl leading-tight mb-4 tracking-tight">
+                        "HACK" GEMINI MIỄN PHÍ
+                    </h1>
+                    <p class="font-serif text-2xl md:text-3xl italic text-amber-700 font-medium mb-8">
+                        Viết Bài Báo Khoa Học Chuẩn Giáo Sư
+                    </p>
+                    <div class="w-16 h-1 bg-teal-600 rounded-full mb-8"></div>
+                    
+                    <div class="flex flex-col items-center gap-2">
+                        <p class="text-lg font-bold text-slate-800">Diễn giả: Tiến sĩ Nguyễn Thành Tô</p>
+                        <p class="text-xs text-slate-500 font-semibold bg-slate-100 px-3 py-1 rounded-md border border-slate-200">
+                            Dựa trên giáo trình Dr Pig (Professor Pig) tối ưu hóa | Cập nhật 2026
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Presenter speech box for slide 1 -->
+                <div class="mt-8 w-full border-t border-dashed border-slate-200 pt-6 text-left max-w-4xl">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1 leading-relaxed">
+                        "Chào tất cả các em sinh viên! Ở đây có bao nhiêu bạn đã từng mở Gemini lên và ra lệnh viết cả bài nghiên cứu ngay lập tức để rồi nhận lại một bài viết chung chung và chứa đầy trích dẫn ảo (Hallucination)? Hôm nay anh sẽ hướng dẫn các em sử dụng AI tinh tế chuẩn xác nhất mà không tốn một đồng chi phí nào, ứng dụng trực tiếp triết lý chuyên sâu của hệ thống Dr Pig..."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: AGENDA & TIMELINE ==================== -->
+        <div class="slide-outer" data-slide="2">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-calendar-days"></i> Lộ trình & Phân bộ thời gian (Timeline)</h2>
+                <div class="flex-grow flex flex-col justify-center">
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left border-collapse bg-white">
+                            <thead>
+                                <tr class="bg-indigo-900 text-white text-xs md:text-sm">
+                                    <th class="p-4 font-bold tracking-wider" style="width: 15%;">Thời gian</th>
+                                    <th class="p-4 font-bold tracking-wider" style="width: 25%;">Phần trình bày</th>
+                                    <th class="p-4 font-bold tracking-wider" style="width: 35%;">Nội dung trọng tâm</th>
+                                    <th class="p-4 font-bold tracking-wider" style="width: 25%;">Thông điệp cốt lõi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-xs md:text-sm text-slate-700">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-indigo-950">00:00 - 05:00</td>
+                                    <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">1. Đặt Vấn Đề</span></td>
+                                    <td class="p-3.5">Vạch trần sai lầm "Viết bài 1-Click" & thảm họa "Trích dẫn ảo"</td>
+                                    <td class="p-3.5 font-medium">AI là trợ lý tư duy, không phải nút bấm thần kỳ.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-indigo-950">05:00 - 12:00</td>
+                                    <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">2. Tư duy Pipeline</span></td>
+                                    <td class="p-3.5">Chia bài báo thành 5 giai đoạn cuốn chiếu tuần tự</td>
+                                    <td class="p-3.5 font-medium">Chia để trị để tránh làm quá tải logic của AI.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-indigo-950">12:00 - 20:00</td>
+                                    <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">3. Thư viện Khóa</span></td>
+                                    <td class="p-3.5">Giới hạn vùng tham khảo thật để chống bịa nguồn 100%</td>
+                                    <td class="p-3.5 font-medium">Chỉ viết dựa trên sự thật khoa học kiểm chứng.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-indigo-950">20:00 - 25:00</td>
+                                    <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">4. STORM Debate</span></td>
+                                    <td class="p-3.5">Giả lập 3 Giáo sư tranh biện đa góc nhìn tìm điểm mới</td>
+                                    <td class="p-3.5 font-medium">Tìm ra khoảng trống đề tài sâu sắc và độc đáo.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-indigo-950">25:00 - 30:00</td>
+                                    <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">5. Khử Mùi & Q&A</span></td>
+                                    <td class="p-3.5">Gạn lọc từ sáo rỗng AI & Đóng vai phản biện độc lập</td>
+                                    <td class="p-3.5 font-medium">Văn phong gãy gọn, chính xác, khách quan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-dashed border-slate-200 pt-4 text-left">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1">
+                        "Lộ trình 30 phút ngày hôm nay sẽ đưa các em đi từng bước một, đi từ tư duy căn bản, xây dựng lớp lá chắn chống bịa nguồn cho đến lúc tự mình biên soạn và phản biện nâng cao."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: PROBLEM (TRÍCH DẪN ẢO) ==================== -->
+        <div class="slide-outer" data-slide="3">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Sai lầm 1-Click & Thảm họa trích dẫn ảo</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="text-xl font-bold text-red-700">Tại sao viết "Single-Shot" luôn luôn thất bại?</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            Việc ra lệnh quá chung chung như <em>"Hãy viết cả bài nghiên cứu về..."</em> khiến AI rơi vào trạng thái <strong>ảo giác (Hallucination)</strong> do quá tải năng lực logic cùng một thời điểm.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 bg-red-50/50 p-3 rounded-lg border border-red-100">
+                                <i class="fa-solid fa-circle-xmark text-red-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-red-800 text-sm">Bịa đặt tài liệu tham khảo (Ghost Citations)</h4>
+                                    <p class="text-xs text-slate-500">Tự vẽ tên tác giả, năm và tạp chí nghe cực kỳ uy tín nhưng thực tế hoàn toàn không tồn tại.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-red-50/50 p-3 rounded-lg border border-red-100">
+                                <i class="fa-solid fa-circle-xmark text-red-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-red-800 text-sm">Văn phong sáo rỗng vô thưởng vô phạt</h4>
+                                    <p class="text-xs text-slate-500">Nhồi nhét đầy dẫy cụm từ "vô cùng quan trọng", "then chốt" để che lấp sự thiếu hụt chiều sâu thực tế.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SVG Illustration replacing broken image -->
+                    <div class="lg:col-span-5 svg-container h-64 md:h-80 flex items-center justify-center p-4">
+                        <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" rx="14" fill="#fff5f5"/>
+                            <rect x="100" y="60" width="200" height="150" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+                            <line x1="130" y1="90" x2="270" y2="90" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="130" y1="110" x2="230" y2="110" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="130" y1="130" x2="250" y2="130" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="200" cy="135" r="32" fill="#ef4444"/>
+                            <text x="200" y="145" font-family="sans-serif" font-size="30" font-weight="bold" fill="white" text-anchor="middle">!</text>
+                            <rect x="30" y="150" width="60" height="80" rx="4" fill="#e2e8f0" transform="rotate(-15 30 150)" stroke="#94a3b8" stroke-dasharray="4"/>
+                            <rect x="310" y="130" width="60" height="80" rx="4" fill="#e2e8f0" transform="rotate(15 310 130)" stroke="#94a3b8" stroke-dasharray="4"/>
+                            <text x="200" y="245" font-family="'Plus Jakarta Sans', sans-serif" font-size="15" font-weight="bold" fill="#991b1b" text-anchor="middle">ẢO GIÁC AI (HALLUCINATION)</text>
+                            <text x="200" y="268" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#ef4444" text-anchor="middle">Bịa đặt trích dẫn học thuật giả mạo</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-dashed border-slate-200 pt-4 text-left">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1">
+                        "Trong nghiên cứu học thuật, trung thực là tối thượng. Một nguồn trích dẫn giả đồng nghĩa với việc bài báo của các em có giá trị bằng KHÔNG. Giảng viên chỉ cần check 1 giây là phát hiện ra ngay!"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: PIPELINE DÒNG CHẢY 5 BƯỚC ==================== -->
+        <div class="slide-outer" data-slide="4">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-diagram-project"></i> Giải pháp: Dòng chảy đa bước (The Pipeline)</h2>
+                <div class="flex-grow flex flex-col justify-center">
+                    <p class="text-slate-600 text-sm md:text-base mb-6">
+                        Tận dụng tối đa Gemini miễn phí bằng cách chia nhỏ khối lượng công việc thành 5 Giai đoạn một chiều tuần tự:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <div class="card border-t-4 border-t-indigo-800 flex flex-col justify-between h-48">
+                            <div>
+                                <span class="text-xs font-extrabold text-indigo-800">GĐ 1</span>
+                                <h4 class="font-bold text-slate-800 text-sm mt-1 mb-2">Định Vị Đề Tài</h4>
+                                <p class="text-xs text-slate-500">Mổ xẻ hướng đi, tìm kẽ hở nghiên cứu (Gaps).</p>
+                            </div>
+                            <div class="text-right text-indigo-800"><i class="fa-solid fa-magnifying-glass text-xl"></i></div>
+                        </div>
+                        
+                        <div class="card border-t-4 border-t-teal-600 flex flex-col justify-between h-48">
+                            <div>
+                                <span class="text-xs font-extrabold text-teal-600">GĐ 2</span>
+                                <h4 class="font-bold text-slate-800 text-sm mt-1 mb-2">Thư Viện Khóa</h4>
+                                <p class="text-xs text-slate-500">Nạp tài liệu thật chống bịa đặt thông tin.</p>
+                            </div>
+                            <div class="text-right text-teal-600"><i class="fa-solid fa-lock text-xl"></i></div>
+                        </div>
+
+                        <div class="card border-t-4 border-t-amber-600 flex flex-col justify-between h-48">
+                            <div>
+                                <span class="text-xs font-extrabold text-amber-600">GĐ 3</span>
+                                <h4 class="font-bold text-slate-800 text-sm mt-1 mb-2">STORM Debate</h4>
+                                <p class="text-xs text-slate-500">Giả lập tranh biện đa chiều tìm tính mới.</p>
+                            </div>
+                            <div class="text-right text-amber-600"><i class="fa-solid fa-comments text-xl"></i></div>
+                        </div>
+
+                        <div class="card border-t-4 border-t-slate-700 flex flex-col justify-between h-48">
+                            <div>
+                                <span class="text-xs font-extrabold text-slate-700">GĐ 4</span>
+                                <h4 class="font-bold text-slate-800 text-sm mt-1 mb-2">Viết Cuốn Chiếu</h4>
+                                <p class="text-xs text-slate-500">Triển khai từng đoạn nhỏ siêu chi tiết.</p>
+                            </div>
+                            <div class="text-right text-slate-700"><i class="fa-solid fa-pen-nib text-xl"></i></div>
+                        </div>
+
+                        <div class="card border-t-4 border-t-emerald-600 flex flex-col justify-between h-48">
+                            <div>
+                                <span class="text-xs font-extrabold text-emerald-600">GĐ 5</span>
+                                <h4 class="font-bold text-slate-800 text-sm mt-1 mb-2">Khử Mùi AI</h4>
+                                <p class="text-xs text-slate-500">Thanh lọc từ sáo rỗng, chuẩn phong thái GS.</p>
+                            </div>
+                            <div class="text-right text-emerald-600"><i class="fa-solid fa-check-double text-xl"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-dashed border-slate-200 pt-4 text-left">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1">
+                        "Hãy chia nhỏ để trị. Bản chất viết nghiên cứu là chuỗi các quyết định logic chặt chẽ, các em không bao giờ được phép gộp tất cả làm một lượt duy nhất!"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: GIAI ĐOẠN 1 (PHÂN TÍCH ĐỀ TÀI) ==================== -->
+        <div class="slide-outer" data-slide="5">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-compass"></i> Giai đoạn 1: Phân tích đề tài chuyên sâu</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="text-xl font-bold text-indigo-900">Xây dựng nền móng học thuật vững chãi</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            Trước khi bắt đầu gõ chương đầu tiên, bạn phải định hình được vị trí nghiên cứu của mình trên bản đồ học thuật toàn cầu thông qua việc tìm ra Gaps (khoảng trống).
+                        </p>
+                        
+                        <ul class="space-y-2.5 text-sm md:text-base text-slate-700">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-teal-600"></i>
+                                <span><strong>Tìm khoảng trống (Gaps):</strong> Đọc để xem các nghiên cứu trước đang bỏ sót khía cạnh nào.</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-teal-600"></i>
+                                <span><strong>Tính cấp thiết:</strong> Chứng minh đề tài giải quyết vấn đề nóng hổi trong thực tiễn.</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-teal-600"></i>
+                                <span><strong>Cố vấn Giáo sư ảo:</strong> Coi AI là cộng sự phản biện và tinh lọc câu hỏi nghiên cứu.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- SVG Illustration replacing broken image -->
+                    <div class="lg:col-span-5 svg-container h-64 md:h-80 flex items-center justify-center p-4">
+                        <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" rx="14" fill="#f0fdfa"/>
+                            <circle cx="200" cy="140" r="35" fill="#0d9488"/>
+                            <text x="200" y="145" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12" fill="white" text-anchor="middle">ĐỀ TÀI</text>
+                            
+                            <line x1="200" y1="140" x2="100" y2="80" stroke="#0d9488" stroke-width="3"/>
+                            <line x1="200" y1="140" x2="300" y2="80" stroke="#0d9488" stroke-width="3"/>
+                            <line x1="200" y1="140" x2="200" y2="230" stroke="#0d9488" stroke-width="3"/>
+                            
+                            <circle cx="100" cy="80" r="28" fill="#1e3a8a"/>
+                            <text x="100" y="84" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11" fill="white" text-anchor="middle">Gaps</text>
+                            
+                            <circle cx="300" cy="80" r="28" fill="#1e3a8a"/>
+                            <text x="300" y="84" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11" fill="white" text-anchor="middle">SMART</text>
+                            
+                            <circle cx="200" cy="230" r="28" fill="#b45309"/>
+                            <text x="200" y="234" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11" fill="white" text-anchor="middle">Phạm vi</text>
+                            
+                            <text x="200" y="280" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="13" fill="#0f172a" text-anchor="middle">Sơ đồ Mindmap Phân Tích Đề Tài</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-dashed border-slate-200 pt-4 text-left">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1">
+                        "Nếu các em định hướng sai ngay từ Giai đoạn 1, thì toàn bộ các bước viết chi tiết về sau đều vô nghĩa. Hãy bắt AI vạch ra 3 câu hỏi SMART trước tiên!"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: PROMPT GĐ 1 ==================== -->
+        <div class="slide-outer" data-slide="6">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-terminal text-teal-600"></i> Prompt GĐ 1: Khai phá khoảng trống nghiên cứu</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3">Cách thức vận hành tối ưu</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Copy toàn bộ mã lệnh bên phải, dán thẳng vào Gemini hoặc ChatGPT bản miễn phí để thiết lập vai trò Giáo sư cố vấn.
+                            </p>
+                            
+                            <div class="bg-teal-50/70 border-l-4 border-teal-600 p-4 rounded-r-lg mb-4 text-xs md:text-sm">
+                                <p class="text-teal-900 font-bold mb-1">💡 Hướng dẫn tùy biến:</p>
+                                <p class="text-slate-600">Hãy thay dòng chữ <code class="bg-teal-100 px-1 rounded font-mono">[Tên đề tài sơ bộ]</code> thành ý tưởng nghiên cứu cụ thể của bạn trước khi gửi lệnh.</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-lg border border-slate-200 text-center">
+                            <span class="text-xs font-bold text-indigo-900">Mục tiêu đầu ra:</span>
+                            <p class="text-xs text-slate-600 mt-1">Sở hữu 3 câu hỏi nghiên cứu SMART định hình sườn bài.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="prompt-box flex-grow" id="prompt-content-1">
+                            <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+                                <span class="bg-indigo-900 text-white font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded">PROMPT ĐỊNH VỊ ĐỀ TÀI</span>
+                                <button onclick="copyToClipboard('prompt-text-1', 'btn-copy-1')" id="btn-copy-1" class="text-xs bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1 rounded font-sans font-bold text-slate-600 hover:text-slate-800 flex items-center gap-1.5 transition-all">
+                                    <i class="fa-regular fa-copy"></i> Sao chép
+                                </button>
+                            </div>
+                            <pre class="whitespace-pre-wrap font-mono text-xs text-slate-800" id="prompt-text-1">Bạn là một Giáo sư hướng dẫn nghiên cứu khoa học với 30 năm kinh nghiệm. Tôi muốn nghiên cứu về đề tài: "[Điền tên đề tài sơ bộ của bạn vào đây]". 
+
+Trước khi viết, tôi cần bạn phân tích đề tài này giúp tôi theo các yêu cầu sau:
+1. Tính cấp thiết của đề tài này (cả về mặt lý luận và thực tiễn)?
+2. Đâu là những khoảng trống nghiên cứu (Research Gaps) hiện tại liên quan đến đề tài này mà các nghiên cứu trước đó thường bỏ qua hoặc chưa giải quyết triệt để?
+3. Hãy đề xuất 3 câu hỏi nghiên cứu (SMART Research Questions) sắc bén nhất để tôi tập trung giải quyết.
+4. Hãy định rõ phạm vi nghiên cứu (không gian, thời gian, đối tượng) tối ưu nhất cho đề tài này.
+
+Lưu ý: Hãy viết bằng văn phong khoa học, nghiêm túc, gãy gọn, không dùng từ ngữ sáo rỗng.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: GIAI ĐOẠN 2 (LOCKED LIBRARY) ==================== -->
+        <div class="slide-outer" data-slide="7">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-shield-halved text-teal-600"></i> Giai đoạn 2: Cơ chế "Thư viện Khóa" chống bịa nguồn</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="text-xl font-bold text-teal-800">Tạo "Lá chắn sự thật" bảo vệ bài viết</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            Cản trở triệt để tình trạng AI tự chế tài liệu tham khảo bằng cách khóa chặt vùng dữ liệu tri thức mà nó được phép truy cập.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 bg-teal-50/50 p-2.5 rounded-lg border border-teal-100">
+                                <span class="w-7 h-7 bg-teal-600 text-white font-extrabold rounded-full flex items-center justify-center text-xs">1</span>
+                                <div class="text-xs md:text-sm">
+                                    <strong>Tìm nguồn thật:</strong> Lên Google Scholar copy Tên, Tác giả, Năm, Abstract của bài báo thật.
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-teal-50/50 p-2.5 rounded-lg border border-teal-100">
+                                <span class="w-7 h-7 bg-teal-600 text-white font-extrabold rounded-full flex items-center justify-center text-xs">2</span>
+                                <div class="text-xs md:text-sm">
+                                    <strong>Thiết lập Thư viện:</strong> Gom 10 - 15 nguồn thật này vào một file tài liệu nạp trực tiếp.
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-teal-50/50 p-2.5 rounded-lg border border-teal-100">
+                                <span class="w-7 h-7 bg-teal-600 text-white font-extrabold rounded-full flex items-center justify-center text-xs">3</span>
+                                <div class="text-xs md:text-sm">
+                                    <strong>Khóa AI:</strong> Buộc AI cam kết trích dẫn APA 7, cấm sử dụng bất cứ nguồn ngoài nào.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SVG Illustration replacing broken image -->
+                    <div class="lg:col-span-5 svg-container h-64 md:h-80 flex items-center justify-center p-4">
+                        <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" rx="14" fill="#f0f9ff"/>
+                            <path d="M 200,50 C 260,50 300,70 300,130 C 300,200 200,240 200,240 C 200,240 100,200 100,130 C 100,70 140,50 200,50 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+                            <rect x="150" y="110" width="30" height="70" rx="2" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+                            <rect x="185" y="95" width="30" height="85" rx="2" fill="#1e3a8a" stroke="#1e3b8b" stroke-width="2"/>
+                            <rect x="220" y="120" width="30" height="60" rx="2" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                            <rect x="170" y="140" width="60" height="45" rx="6" fill="#0f172a"/>
+                            <path d="M 180,140 L 180,125 C 180,110 220,110 220,125 L 220,140" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="200" cy="162" r="5" fill="white"/>
+                            <circle cx="120" cy="100" r="12" fill="#22c55e"/>
+                            <path d="M 115,100 L 118,103 L 125,96" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="280" cy="160" r="12" fill="#22c55e"/>
+                            <path d="M 275,160 L 278,163 L 285,156" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <text x="200" y="275" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="14" fill="#0369a1" text-anchor="middle">Lá Chắn Học Thuật "Locked Library"</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-dashed border-slate-200 pt-4 text-left">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1">
+                        "Khi các em áp dụng cơ chế 'Thư viện Khóa', các em sẽ ép Gemini hoạt động trong kỷ luật thép. Bài báo của các em sẽ an toàn tuyệt đối trước mọi sự thẩm định từ hội đồng khoa học."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: PROMPT GĐ 2 ==================== -->
+        <div class="slide-outer" data-slide="8">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-lock text-amber-700"></i> Prompt GĐ 2: Áp đặt Thư viện Khóa tiêu chuẩn</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3">Mệnh lệnh ràng buộc học thuật</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Hãy sử dụng câu lệnh đặc thù này khi bắt đầu yêu cầu Gemini viết một phần mục tiêu cụ thể nào đó (Ví dụ: Tổng quan lý thuyết).
+                            </p>
+                            
+                            <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-r-lg mb-4 text-xs md:text-sm">
+                                <p class="text-amber-900 font-bold mb-1">⚠️ Ràng buộc cốt tử:</p>
+                                <p class="text-slate-600">Nếu luận điểm không có nguồn tham khảo đối ứng thật, AI phải tự luận giải bằng tư duy cá nhân chứ tuyệt đối không được tự chế nguồn ma.</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-lg border border-slate-200 text-center">
+                            <span class="text-xs font-bold text-amber-950">Mức độ tin cậy:</span>
+                            <p class="text-xs text-emerald-700 font-bold mt-1">Đạt chuẩn 100% trích dẫn xác thực thực tế.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="prompt-box flex-grow" id="prompt-content-2">
+                            <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+                                <span class="bg-amber-700 text-white font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded">PROMPT THƯ VIỆN KHÓA</span>
+                                <button onclick="copyToClipboard('prompt-text-2', 'btn-copy-2')" id="btn-copy-2" class="text-xs bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1 rounded font-sans font-bold text-slate-600 hover:text-slate-800 flex items-center gap-1.5 transition-all">
+                                    <i class="fa-regular fa-copy"></i> Sao chép
+                                </button>
+                            </div>
+                            <pre class="whitespace-pre-wrap font-mono text-xs text-slate-800" id="prompt-text-2">Cảnh báo quan trọng: Bạn đang đóng vai trò là một nhà viết bài báo khoa học chuẩn mực. Nhiệm vụ của bạn là viết một phần nội dung học thuật dựa trên đề tài nghiên cứu đã xác định. 
+
+Tuy nhiên, bạn PHẢI tuân thủ nghiêm ngặt quy tắc "THƯ VIỆN KHÓA" (Locked Library) sau đây để chống trích dẫn ảo (Hallucination):
+
+=== DANH SÁCH THƯ VIỆN KHÓA (CHỈ ĐƯỢC PHÉP TRÍCH DẪN NGUỒN TỪ ĐÂY) ===
+[Nguồn 1]: Nguyễn, V. A. (2022). Tác động của AI đến giáo dục đại học tại Việt Nam. Tạp chí Khoa học Giáo dục, 15(2), 45-52.
+[Nguồn 2]: Smith, J., & Jones, M. (2021). The digital revolution in higher education. Journal of Educational Technology, 38(4), 112-125.
+[Nguồn 3]: [Các em tự copy thêm thông tin các tài liệu thật khác vào đây...]
+====================================================================
+
+QUY TẮC BẮT BUỘC:
+1. Chỉ được phép đưa ra các lập luận dựa trên thông tin thực tế từ danh sách "Thư viện Khóa" ở trên.
+2. MỌI khẳng định khoa học phải được trích dẫn nguồn cụ thể ngay trong câu viết (inline citation) theo chuẩn APA 7. Ví dụ: (Nguyễn, 2022) hoặc Smith và Jones (2021).
+3. TUYỆT ĐỐI KHÔNG tự bịa ra bất kỳ tác giả, năm xuất bản, số liệu hoặc tên tài liệu nào khác ngoài danh sách trên.
+4. Nếu một luận điểm không có nguồn hỗ trợ trong thư viện trên, hãy diễn đạt dưới dạng lập luận của cá nhân bạn bằng cách viết: "Tác giả lập luận rằng..." hoặc "Theo quan điểm của tác giả,..." và KHÔNG được gán nguồn trích dẫn ma cho nó.
+
+Hãy xác nhận bạn đã hiểu rõ quy tắc này bằng cách tóm tắt lại danh sách Thư viện Khóa trên trước khi chúng ta tiến hành viết.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: GIAI ĐOẠN 3 (STORM) ==================== -->
+        <div class="slide-outer" data-slide="9">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-users-viewfinder"></i> Giai đoạn 3: Kỹ thuật STORM - Bàn tròn chuyên gia</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <h3 class="text-xl font-bold text-indigo-900">Tránh tư duy một chiều, hời hợt</h3>
+                        <p class="text-slate-600 text-sm md:text-base mb-3 leading-relaxed">
+                            Sự khác biệt của bài báo chuẩn Scopus Q1 nằm ở <strong>tư duy biện chứng đa chiều (Critical Thinking)</strong> chứ không chỉ liệt kê ý kiến một cách thụ động.
+                        </p>
+                        
+                        <div class="space-y-2">
+                            <div class="bg-white border border-slate-200 p-2.5 rounded-lg border-l-4 border-l-indigo-800 text-xs md:text-sm shadow-sm">
+                                <strong>👨‍⚖️ Giáo sư A (Thực tiễn):</strong> Phân tích khó khăn thi hành thực địa, các rào cản tài chính và con người.
+                            </div>
+                            <div class="bg-white border border-slate-200 p-2.5 rounded-lg border-l-4 border-l-teal-600 text-xs md:text-sm shadow-sm">
+                                <strong>📚 Giáo sư B (Lý luận):</strong> Đòi hỏi tính nhất quán vĩ mô, các cấu trúc định nghĩa chặt chẽ và chính sách.
+                            </div>
+                            <div class="bg-white border border-slate-200 p-2.5 rounded-lg border-l-4 border-l-amber-600 text-xs md:text-sm shadow-sm">
+                                <strong>🌏 Giáo sư C (Quốc tế):</strong> Đối chiếu so sánh kinh nghiệm nước ngoài và chuyển giao sang thực tế bản địa.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SVG Illustration replacing broken image -->
+                    <div class="lg:col-span-5 svg-container h-64 md:h-80 flex items-center justify-center p-4">
+                        <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" rx="14" fill="#fef3c7"/>
+                            <ellipse cx="200" cy="150" rx="110" ry="55" fill="#f59e0b" stroke="#d97706" stroke-width="4"/>
+                            <ellipse cx="200" cy="150" rx="90" ry="40" fill="#fffbeb"/>
+                            
+                            <path d="M 120,100 Q 200,120 280,100" fill="none" stroke="#d97706" stroke-dasharray="4" stroke-width="2"/>
+                            <path d="M 120,100 Q 200,170 200,210" fill="none" stroke="#d97706" stroke-dasharray="4" stroke-width="2"/>
+                            <path d="M 280,100 Q 200,170 200,210" fill="none" stroke="#d97706" stroke-dasharray="4" stroke-width="2"/>
+                            
+                            <circle cx="120" cy="100" r="26" fill="#1e3a8a"/>
+                            <text x="120" y="104" font-family="sans-serif" font-size="14" fill="white" font-weight="bold" text-anchor="middle">👨‍⚖️</text>
+                            <text x="120" y="142" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">GS. A (Thực tiễn)</text>
+                            
+                            <circle cx="280" cy="100" r="26" fill="#0d9488"/>
+                            <text x="280" y="104" font-family="sans-serif" font-size="14" fill="white" font-weight="bold" text-anchor="middle">📚</text>
+                            <text x="280" y="142" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#0d9488" text-anchor="middle">GS. B (Lý luận)</text>
+                            
+                            <circle cx="200" cy="210" r="26" fill="#b45309"/>
+                            <text x="200" y="214" font-family="sans-serif" font-size="14" fill="white" font-weight="bold" text-anchor="middle">🌏</text>
+                            <text x="200" y="250" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#b45309" text-anchor="middle">GS. C (Quốc tế)</text>
+                            
+                            <rect x="160" y="135" width="80" height="28" rx="14" fill="#ef4444"/>
+                            <text x="200" y="153" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="bold" fill="white" text-anchor="middle">STORM</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-dashed border-slate-200 pt-4 text-left">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1">
+                        "Khi cho 3 Giáo sư ảo này tự đối thoại phản biện trực tiếp, các em sẽ khai thác được những 'mỏ vàng' góc nhìn độc đáo, nâng tầm chất lượng tiểu luận/bài nghiên cứu lên vượt bậc."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: PROMPT GĐ 3 ==================== -->
+        <div class="slide-outer" data-slide="10">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-comments text-teal-600"></i> Prompt GĐ 3: Kích hoạt tranh luận STORM</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3">Tự động tìm kiếm "Novelty"</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Hãy nạp câu lệnh bàn tròn STORM này sau khi các em đã có sườn câu hỏi nghiên cứu chính từ Giai đoạn 1.
+                            </p>
+                            
+                            <div class="bg-indigo-50 border-l-4 border-indigo-800 p-4 rounded-r-lg mb-4 text-xs md:text-sm">
+                                <p class="text-indigo-900 font-bold mb-1">💡 Kết quả mong đợi:</p>
+                                <p class="text-slate-600">AI sẽ tự tổng hợp ra 3 điểm mấu chốt đột phá (Discovery Notes) để bạn đưa thẳng vào mục Thảo luận (Discussion) của bài viết.</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-lg border border-slate-200 text-center">
+                            <span class="text-xs font-bold text-indigo-950">Phương pháp AI nâng cao:</span>
+                            <p class="text-xs text-slate-500 mt-1">Simulated Expert Roundtable</p>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="prompt-box flex-grow" id="prompt-content-3">
+                            <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+                                <span class="bg-indigo-900 text-white font-extrabold text-[10px] tracking-widest px-2.5 py-1 rounded">PROMPT TRANH LUẬN STORM</span>
+                                <button onclick="copyToClipboard('prompt-text-3', 'btn-copy-3')" id="btn-copy-3" class="text-xs bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1 rounded font-sans font-bold text-slate-600 hover:text-slate-800 flex items-center gap-1.5 transition-all">
+                                    <i class="fa-regular fa-copy"></i> Sao chép
+                                </button>
+                            </div>
+                            <pre class="whitespace-pre-wrap font-mono text-xs text-slate-800" id="prompt-text-3">Hãy mô phỏng một buổi hội thảo bàn tròn học thuật chuyên sâu bàn về đề tài nghiên cứu của tôi. Bạn sẽ đóng vai 3 học giả độc lập với các góc nhìn đối thoại và phản biện trực tiếp với nhau:
+
+1. 👨‍⚖️ Giáo sư A (Góc nhìn Thực tiễn): Luôn tập trung vào khó khăn thực thi, dữ liệu thực tế tại thực địa và các trở ngại hành chính/con người.
+2. 📚 Giáo sư B (Góc nhìn Lý luận & Chính sách): Luôn đòi hỏi sự chặt chẽ về khung lý thuyết nền tảng, tính nhất quán hệ thống của chính sách và mô hình vĩ mô.
+3. 🌏 Giáo sư C (Góc nhìn So sánh Quốc tế): Chuyên gia đối chiếu kinh nghiệm ngoại bang, phân tích các mô hình thành công/thất bại từ các nước phát triển để rút ra bài học chuyển giao chính sách.
+
+Nhiệm vụ của bạn:
+- Hãy viết cuộc tranh luận giữa 3 giáo sư này về vấn đề nghiên cứu của tôi: "[Điền câu hỏi nghiên cứu chính vào đây]".
+- Mỗi giáo sư phải đưa ra những lập luận sắc bén dài khoảng 150 từ chống lại hoặc bổ sung cho ý kiến của người trước.
+- Sau cuộc tranh luận, hãy tổng hợp lại 3 "Luận điểm đột phá" (Discovery Notes) có giá trị nhất mà tôi có thể đưa vào bài viết để tạo tính mới (Novelty).
+- Tránh văn phong trò chuyện thông thường, hãy viết bằng ngôn ngữ học thuật chuyên sâu chuẩn mực.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: DE-AI WORDING MATRIX ==================== -->
+        <div class="slide-outer" data-slide="11">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-spell-check text-teal-600"></i> Giai đoạn 5: Khử mùi văn phong AI (De-AI Wording)</h2>
+                <div class="flex-grow flex flex-col justify-center">
+                    <p class="text-slate-600 text-sm md:text-base mb-4">
+                        Dấu vết văn phong của AI (AI fingerprints) rất dễ bị phát hiện bởi turnitin hoặc các giảng viên có thâm niên. Hãy thanh lọc bài viết theo bảng đối chiếu sau:
+                    </p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left border-collapse bg-white text-xs md:text-sm">
+                            <thead>
+                                <tr class="bg-teal-900 text-white">
+                                    <th class="p-3.5 font-bold tracking-wider" style="width: 30%;">Từ khóa "chết chóc" AI hay dùng</th>
+                                    <th class="p-3.5 font-bold tracking-wider" style="width: 35%;">Nguyên tắc tinh chỉnh học thuật</th>
+                                    <th class="p-3.5 font-bold tracking-wider" style="width: 35%;">Cách viết chính quy chuẩn Giáo sư</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-red-600">
+                                        <em>Tiếng Việt:</em> Đóng vai trò then chốt, không thể phủ nhận, bối cảnh toàn cầu hóa, vô cùng quan trọng...
+                                    </td>
+                                    <td class="p-3">Loại bỏ hoàn toàn các trạng từ nhấn mạnh cảm tính và cấu trúc câu phóng đại.</td>
+                                    <td class="p-3 font-semibold text-emerald-800">
+                                        Nêu rõ bằng chứng thực nghiệm: <em>"Dữ liệu chỉ ra...", "Nghiên cứu chứng minh..."</em>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-red-600">
+                                        <em>Tiếng Anh:</em> delve, testament, pivotal, multifaceted, underscore, tapestry, foster...
+                                    </td>
+                                    <td class="p-3">Thay bằng các động từ hành động học thuật khách quan, có cường độ nghĩa gãy gọn.</td>
+                                    <td class="p-3 font-semibold text-emerald-800">
+                                        Sử dụng các từ: <em>examine, analyze, show, outline, demonstrate, illustrate.</em>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-red-600">
+                                        Cấu trúc đoạn chằn chặn đều đặn, luôn dùng từ nối sáo rỗng: <em>Moreover, Furthermore, In conclusion...</em>
+                                    </td>
+                                    <td class="p-3">Xen kẽ câu phân tích sâu (25-35 từ) với câu khẳng định ngắn (8-15 từ).</td>
+                                    <td class="p-3 font-semibold text-emerald-800">
+                                        Tạo mạch liên kết tự nhiên bằng chính dòng chảy logic của lập luận nội tại.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="mt-4 border-t border-dashed border-slate-200 pt-4 text-left">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1">
+                        "Lối viết của các nhà khoa học thực thụ là khô khan, gãy gọn, tập trung thẳng vào số liệu thực và bằng chứng pháp lý chứ không vẽ hoa văn mỹ từ!"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 12: PROMPTS GĐ 5 ==================== -->
+        <div class="slide-outer" data-slide="12">
+            <div class="slide-container">
+                <h2 class="slide-title"><i class="fa-solid fa-square-poll-vertical text-teal-600"></i> Prompt GĐ 5: Bộ đôi tinh lọc & Phản biện độc lập</h2>
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                    <!-- Prompt left -->
+                    <div class="flex flex-col">
+                        <h3 class="text-sm font-bold text-teal-800 mb-1.5"><i class="fa-solid fa-filter"></i> 1. Phễu Khử Văn Phong AI</h3>
+                        <div class="prompt-box flex-grow text-xs h-64 overflow-y-auto" id="prompt-content-4">
+                            <div class="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
+                                <span class="bg-teal-700 text-white font-extrabold text-[9px] tracking-widest px-2 py-0.5 rounded">DE-AI WORDING</span>
+                                <button onclick="copyToClipboard('prompt-text-4', 'btn-copy-4')" id="btn-copy-4" class="text-[10px] bg-white hover:bg-slate-50 border border-slate-200 px-2 py-0.5 rounded font-sans font-bold text-slate-600 flex items-center gap-1 transition-all">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="whitespace-pre-wrap font-mono text-slate-800" id="prompt-text-4">Bạn là một biên tập viên học thuật chuyên nghiệp của tạp chí khoa học Q1 ISI/Scopus. Hãy biên tập và viết lại đoạn văn thô dưới đây của tôi để khử hoàn toàn "văn phong AI" (De-AI Wording) theo các quy tắc nghiêm ngặt sau:
+
+1. TUYỆT ĐỐI CẤM sử dụng các từ ngữ AI đặc trưng sau đây:
+   - Tiếng Anh: delve, testament, pivotal, multifaceted, underscore, tapestry, foster, bolster, vibrant, nuanced.
+   - Tiếng Việt: đóng vai trò then chốt, không thể phủ nhận, trong bối cảnh toàn cầu hóa, vô cùng quan trọng, là nền tảng vững chắc, rõ ràng là, đáng chú ý.
+2. Hãy viết bằng câu chủ động (70% chủ động, 30% bị động).
+3. Đa dạng hóa cấu trúc đoạn văn: Xen kẽ câu dài phân tích phức tạp (25-35 từ) với các câu ngắn khẳng định (8-15 từ) để tạo nhịp điệu đọc tự nhiên của con người.
+4. CẤM sử dụng các từ nối máy móc kiểu robot ở đầu câu (Tuy nhiên, Hơn nữa, Mặt khác, Thêm vào đó) một cách liên tục. Hãy chuyển ý tự nhiên bằng logic của lập luận.
+5. Viết bằng giọng văn chính luận hành chính của Việt Nam: Nghiêm túc, khô khan, chính xác, gãy gọn, tập trung thẳng vào bằng chứng pháp lý và số liệu.
+
+=== ĐOẠN VĂN THÔ CẦN BIÊN TẬP ===
+[Dán đoạn văn thô do Gemini viết ở bước trước vào đây]</pre>
+                        </div>
+                    </div>
+                    
+                    <!-- Prompt right -->
+                    <div class="flex flex-col">
+                        <h3 class="text-sm font-bold text-amber-800 mb-1.5"><i class="fa-solid fa-gavel"></i> 2. Phản Biện Độc Lập ISI/Scopus</h3>
+                        <div class="prompt-box flex-grow text-xs h-64 overflow-y-auto" id="prompt-content-5">
+                            <div class="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
+                                <span class="bg-amber-700 text-white font-extrabold text-[9px] tracking-widest px-2 py-0.5 rounded">PEER REVIEWER</span>
+                                <button onclick="copyToClipboard('prompt-text-5', 'btn-copy-5')" id="btn-copy-5" class="text-[10px] bg-white hover:bg-slate-50 border border-slate-200 px-2 py-0.5 rounded font-sans font-bold text-slate-600 flex items-center gap-1 transition-all">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="whitespace-pre-wrap font-mono text-slate-800" id="prompt-text-5">Bạn là một Phản biện học thuật (Peer Reviewer) vô cùng khó tính và khắt khe của một tạp chí khoa học quốc tế uy tín. Hãy đọc bản thảo bài nghiên cứu của tôi dưới đây và đưa ra đánh giá phản biện trung thực, gay gắt nhưng mang tính xây dựng:
+
+=== BẢN THẢO BÀI NGHIÊN CỨU CỦA TÔI ===
+[Dán toàn bộ hoặc một phần bài viết của bạn vào đây]
+=======================================
+
+Hãy đánh giá và chấm điểm (thang điểm từ 1-10) trên 3 khía cạnh:
+1. Phương pháp luận (Methodology): Có lỗ hổng logic hay thiếu sót dữ liệu nào không?
+2. Tính mới và Đóng góp khoa học (Novelty): Bài viết này có thực sự đóng góp giá trị mới hay chỉ là xào nấu lại ý tưởng cũ?
+3. Cấu trúc lập luận và Trích dẫn (Structure & Citations): Các trích dẫn có logic và đáng tin cậy không?
+
+Hãy liệt kê rõ ràng dưới dạng gạch đầu dòng các "Điểm yếu cốt tử" tôi cần chỉnh sửa và hướng dẫn tôi cách khắc phục cụ thể cho từng điểm yếu đó.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 13: CONCLUSION ==================== -->
+        <div class="slide-outer" data-slide="13">
+            <div class="slide-container justify-center items-center text-center bg-gradient-to-br from-white via-slate-50 to-amber-50/10">
+                <div class="max-w-4xl flex flex-col items-center">
+                    <div class="text-5xl text-amber-600 mb-6 animate-bounce">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <h1 class="font-serif text-slate-900 font-extrabold text-3xl md:text-4xl leading-tight mb-4 tracking-tight">
+                        AI LÀ CO-PILOT, BẠN MỚI LÀ PILOT!
+                    </h1>
+                    <p class="font-serif text-xl md:text-2xl italic text-teal-800 font-medium mb-8 max-w-2xl leading-relaxed">
+                        "Công nghệ được thiết kế để giải phóng sức lao động trí óc, chứ không phải để thay thế hoàn toàn bộ não và khát vọng đi tìm chân lý của bạn."
+                    </p>
+                    
+                    <div class="bg-white p-5 border border-dashed border-teal-500 rounded-xl max-w-lg shadow-sm">
+                        <h4 class="font-bold text-teal-900 text-sm md:text-base uppercase tracking-wider mb-1">Phiên thảo luận & Giải đáp (Q&A)</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Cơ hội trao đổi trực tiếp cùng Tiến sĩ Nguyễn Thành Tô</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 w-full border-t border-dashed border-slate-200 pt-6 text-left max-w-4xl">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-1"></i> Lời diễn giả:</span>
+                    <p class="text-xs text-slate-600 italic mt-1 leading-relaxed">
+                        "Nếu các em coi AI là nút bấm 1-click để trốn tránh rèn luyện, các em sẽ thất bại. Nhưng nếu các em biết điều phối nó như một Co-Pilot đắc lực, các em sẽ đạt được sự bứt phá vĩ đại trong chặng đường học tập sắp tới. Cảm ơn các em đã chú ý lắng nghe!"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="slide-controller-bar" class="max-width-1280 mx-auto mt-6 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-lg flex items-center justify-between transition-all">
+        <div class="flex items-center gap-3">
+            <span class="text-xs md:text-sm font-semibold text-slate-400">Tiến trình Slide:</span>
+            <span id="slide-progress-text" class="bg-indigo-600 px-3 py-1 rounded-lg text-xs md:text-sm font-bold tracking-wider">1 / 13</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Prev button -->
+            <button onclick="navigateSlide(-1)" class="w-10 h-10 rounded-lg hover:bg-slate-800 flex items-center justify-center transition-all border border-slate-800" title="Slide trước">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            
+            <!-- Play/Pause Autoplay button -->
+            <button id="btn-autoplay" onclick="toggleAutoplay()" class="w-10 h-10 rounded-lg hover:bg-slate-800 flex items-center justify-center transition-all border border-slate-800 text-amber-400" title="Tự động trình chiếu">
+                <i class="fa-solid fa-play"></i>
+            </button>
+
+            <!-- Next button -->
+            <button onclick="navigateSlide(1)" class="w-10 h-10 rounded-lg hover:bg-slate-800 flex items-center justify-center transition-all border border-slate-800" title="Slide kế tiếp">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="hidden md:flex items-center gap-2 text-xs text-slate-400">
+            <span class="px-2 py-1 bg-slate-800 rounded font-mono border border-slate-700">←</span>
+            <span class="px-2 py-1 bg-slate-800 rounded font-mono border border-slate-700">→</span>
+            <span>Dùng phím mũi tên để chuyển slide</span>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check mr-2"></i> Đã sao chép prompt học thuật thành công!
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 13;
+        let presentationMode = 'slider'; // 'slider' or 'scroll'
+        let autoplayInterval = null;
+        let isAutoplayRunning = false;
+
+        // Initialize display configuration on load
+        window.onload = function() {
+            setMode('slider');
+            updateSlideUI();
+            
+            // Listen to keyboard event
+            document.addEventListener('keydown', function(event) {
+                if (presentationMode === 'slider') {
+                    if (event.key === 'ArrowRight' || event.key === ' ') {
+                        navigateSlide(1);
+                        event.preventDefault();
+                    } else if (event.key === 'ArrowLeft') {
+                        navigateSlide(-1);
+                        event.preventDefault();
+                    }
+                }
+            });
+
+            // Touch events for mobile swiping
+            let touchStartX = 0;
+            let touchEndX = 0;
+            const container = document.getElementById('presentation-frame');
+            
+            container.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+
+            container.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleGesture();
+            }, false);
+
+            function handleGesture() {
+                if (presentationMode === 'slider') {
+                    if (touchStartX - touchEndX > 50) {
+                        navigateSlide(1); // Swipe Left -> Next
+                    }
+                    if (touchEndX - touchStartX > 50) {
+                        navigateSlide(-1); // Swipe Right -> Prev
+                    }
+                }
+            }
+        };
+
+        // Switch presentation layout structure
+        function setMode(mode) {
+            presentationMode = mode;
+            const body = document.body;
+            const frame = document.getElementById('presentation-frame');
+            const controllerBar = document.getElementById('slide-controller-bar');
+            
+            const btnSlider = document.getElementById('btn-mode-slider');
+            const btnScroll = document.getElementById('btn-mode-scroll');
+
+            // Reset Autoplay if switching modes
+            if (isAutoplayRunning) {
+                toggleAutoplay();
+            }
+
+            if (mode === 'scroll') {
+                body.classList.add('scroll-mode');
+                frame.classList.add('scroll-mode');
+                controllerBar.classList.add('hidden');
+                
+                btnScroll.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+                btnScroll.classList.remove('text-slate-500');
+                btnSlider.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+                btnSlider.classList.add('text-slate-500');
+            } else {
+                body.classList.remove('scroll-mode');
+                frame.classList.remove('scroll-mode');
+                controllerBar.classList.remove('hidden');
+                
+                btnSlider.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+                btnSlider.classList.remove('text-slate-500');
+                btnScroll.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+                btnScroll.classList.add('text-slate-500');
+                
+                updateSlideUI();
+            }
+        }
+
+        // Navigate slides logic
+        function navigateSlide(direction) {
+            if (presentationMode !== 'slider') return;
+            
+            currentSlide += direction;
+            if (currentSlide > totalSlides) {
+                currentSlide = 1; // Loop back to start
+            } else if (currentSlide < 1) {
+                currentSlide = totalSlides; // Loop to end
+            }
+            updateSlideUI();
+        }
+
+        // Handle Presentation Auto-playing
+        function toggleAutoplay() {
+            const btn = document.getElementById('btn-autoplay');
+            if (isAutoplayRunning) {
+                clearInterval(autoplayInterval);
+                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                btn.classList.remove('text-red-500');
+                btn.classList.add('text-amber-400');
+                isAutoplayRunning = false;
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                btn.classList.add('text-red-500');
+                btn.classList.remove('text-amber-400');
+                isAutoplayRunning = true;
+                autoplayInterval = setInterval(() => {
+                    navigateSlide(1);
+                }, 5000); // 5 seconds auto transition
+            }
+        }
+
+        // Synchronize Active Classes
+        function updateSlideUI() {
+            const slides = document.querySelectorAll('.slide-outer');
+            slides.forEach(slide => {
+                const num = parseInt(slide.getAttribute('data-slide'));
+                if (num === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            document.getElementById('slide-progress-text').innerText = `${currentSlide} / ${totalSlides}`;
+        }
+
+        // Fullscreen Mode Execution
+        function toggleFullscreen() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.webkitRequestFullscreen) { /* Safari */
+                    elem.webkitRequestFullscreen();
+                } else if (elem.msRequestFullscreen) { /* IE11 */
+                    elem.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Clipboard Copy Utility with Fallbacks
+        function copyToClipboard(sourceId, buttonId) {
+            const preElement = document.getElementById(sourceId);
+            if (!preElement) return;
+            const textToCopy = preElement.innerText;
+
+            // Use temporary textarea technique for reliable execution in iframes
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            tempTextArea.setSelectionRange(0, 99999); // For mobile devices
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast();
+                    showTempButtonSuccess(buttonId);
+                } else {
+                    console.error("Failed to copy using execCommand");
+                }
+            } catch (err) {
+                console.error("Fallback clipboard error: ", err);
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Visual feedback for Copy success
+        function showTempButtonSuccess(buttonId) {
+            const btn = document.getElementById(buttonId);
+            if (!btn) return;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> Đã chép!';
+            btn.classList.add('border-emerald-500', 'bg-emerald-50');
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.classList.remove('border-emerald-500', 'bg-emerald-50');
+            }, 2000);
+        }
+
+        // Trigger safe user notification Toast
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

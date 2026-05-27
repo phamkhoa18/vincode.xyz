@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>"Hack" Gemini Miễn Phí Để Viết Bài Báo Khoa Học Chuẩn Giáo Sư - Tài Liệu Đào Tạo | VinCode</title>
+    <meta name="description"
+        content="Tải tài liệu đào tạo miễn phí: Hướng dẫn sử dụng Gemini AI để viết bài báo khoa học chuẩn giáo sư. Bao gồm 5 prompt chuyên sâu và quy trình Pipeline chống trích dẫn ảo.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://vincode.xyz/tai-lieu-gemini-drto">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vincode.xyz/tai-lieu-gemini-drto">
+    <meta property="og:title" content="Hack Gemini Viết Bài Báo Khoa Học Chuẩn Giáo Sư - Tài Liệu Đào Tạo">
+    <meta property="og:description"
+        content="Tải tài liệu đào tạo miễn phí từ TS. Nguyễn Thành Tô. Quy trình Pipeline 5 bước, Thư viện Khóa chống bịa nguồn, và bộ prompt chuyên sâu.">
+    <meta property="og:image" content="https://vincode.xyz/assets/images/logo-vincode.png">
+    <meta property="og:locale" content="vi_VN">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/images/logo-vincode.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/tai-lieu-gemini.css">
+</head>
+
+<body class="gemini-page" style="background: #f1f5f9; padding-top: 0;">
+
+    <!-- ============ DOWNLOAD BANNER ============ -->
+    <div class="gem-download-banner">
+        <div class="gem-container">
+            <div class="gem-download-banner-text">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Tài Liệu Đào Tạo: "Hack" Gemini Viết Bài Báo Khoa Học — TS. Nguyễn Thành Tô</span>
+            </div>
+            <a href="/assets/tai-lieu-gemini-drto.pdf" download class="gem-btn-download">
+                <i class="fa-solid fa-download"></i>
+                Tải Tài Liệu PDF
+            </a>
+        </div>
+    </div>
+
+    <main style="padding: 0 16px;">
+
+        <!-- ==================== SLIDE 1: COVER ==================== -->
+        <section class="gem-hero">
+            <div class="gem-hero-badge">ĐỘT PHÁ NGHIÊN CỨU KHOA HỌC CÙNG AI</div>
+            <h1>"HACK" GEMINI MIỄN PHÍ</h1>
+            <p class="gem-hero-subtitle">Viết Bài Báo Khoa Học Chuẩn Giáo Sư</p>
+            <div class="gem-hero-divider"></div>
+            <div class="gem-hero-meta">
+                <p>Diễn giả: Tiến sĩ Nguyễn Thành Tô</p>
+                <span>Dựa trên giáo trình Dr Pig (Professor Pig) tối ưu hóa | Cập nhật 2026</span>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: AGENDA & TIMELINE ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-calendar-days"></i> Lộ trình & Phân bộ thời gian (Timeline)</h2>
+            <div class="gem-table-wrapper">
+                <table class="gem-table">
+                    <thead class="bg-indigo">
+                        <tr>
+                            <th style="width: 15%;">Thời gian</th>
+                            <th style="width: 25%;">Phần trình bày</th>
+                            <th style="width: 35%;">Nội dung trọng tâm</th>
+                            <th style="width: 25%;">Thông điệp cốt lõi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 700; color: #0f172a;">00:00 - 05:00</td>
+                            <td><span class="gem-badge amber">1. Đặt Vấn Đề</span></td>
+                            <td>Vạch trần sai lầm "Viết bài 1-Click" & thảm họa "Trích dẫn ảo"</td>
+                            <td style="font-weight: 500;">AI là trợ lý tư duy, không phải nút bấm thần kỳ.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: #0f172a;">05:00 - 12:00</td>
+                            <td><span class="gem-badge teal">2. Tư duy Pipeline</span></td>
+                            <td>Chia bài báo thành 5 giai đoạn cuốn chiếu tuần tự</td>
+                            <td style="font-weight: 500;">Chia để trị để tránh làm quá tải logic của AI.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: #0f172a;">12:00 - 20:00</td>
+                            <td><span class="gem-badge indigo">3. Thư viện Khóa</span></td>
+                            <td>Giới hạn vùng tham khảo thật để chống bịa nguồn 100%</td>
+                            <td style="font-weight: 500;">Chỉ viết dựa trên sự thật khoa học kiểm chứng.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: #0f172a;">20:00 - 25:00</td>
+                            <td><span class="gem-badge amber">4. STORM Debate</span></td>
+                            <td>Giả lập 3 Giáo sư tranh biện đa góc nhìn tìm điểm mới</td>
+                            <td style="font-weight: 500;">Tìm ra khoảng trống đề tài sâu sắc và độc đáo.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: #0f172a;">25:00 - 30:00</td>
+                            <td><span class="gem-badge teal">5. Khử Mùi & Q&A</span></td>
+                            <td>Gạn lọc từ sáo rỗng AI & Đóng vai phản biện độc lập</td>
+                            <td style="font-weight: 500;">Văn phong gãy gọn, chính xác, khách quan.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="gem-speaker">
+                <span class="gem-speaker-label"><i class="fa-solid fa-microphone"></i> Lời diễn giả:</span>
+                <p>"Lộ trình 30 phút ngày hôm nay sẽ đưa các em đi từng bước một, đi từ tư duy căn bản, xây dựng lớp lá chắn chống bịa nguồn cho đến lúc tự mình biên soạn và phản biện nâng cao."</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: PROBLEM (TRÍCH DẪN ẢO) ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-triangle-exclamation text-amber"></i> Sai lầm 1-Click & Thảm họa trích dẫn ảo</h2>
+            <div class="gem-grid-12">
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 700; color: #b91c1c; margin-bottom: 12px;">Tại sao viết "Single-Shot" luôn luôn thất bại?</h3>
+                    <p style="font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+                        Việc ra lệnh quá chung chung như <em>"Hãy viết cả bài nghiên cứu về..."</em> khiến AI rơi vào trạng thái <strong>ảo giác (Hallucination)</strong> do quá tải năng lực logic cùng một thời điểm.
+                    </p>
+                    <div class="gem-error-item">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        <div>
+                            <h4>Bịa đặt tài liệu tham khảo (Ghost Citations)</h4>
+                            <p>Tự vẽ tên tác giả, năm và tạp chí nghe cực kỳ uy tín nhưng thực tế hoàn toàn không tồn tại.</p>
+                        </div>
+                    </div>
+                    <div class="gem-error-item">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        <div>
+                            <h4>Văn phong sáo rỗng vô thưởng vô phạt</h4>
+                            <p>Nhồi nhét đầy dẫy cụm từ "vô cùng quan trọng", "then chốt" để che lấp sự thiếu hụt chiều sâu thực tế.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gem-svg-container">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" rx="14" fill="#fff5f5"/>
+                        <rect x="100" y="60" width="200" height="150" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+                        <line x1="130" y1="90" x2="270" y2="90" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="130" y1="110" x2="230" y2="110" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="130" y1="130" x2="250" y2="130" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="200" cy="135" r="32" fill="#ef4444"/>
+                        <text x="200" y="145" font-family="sans-serif" font-size="30" font-weight="bold" fill="white" text-anchor="middle">!</text>
+                        <rect x="30" y="150" width="60" height="80" rx="4" fill="#e2e8f0" transform="rotate(-15 30 150)" stroke="#94a3b8" stroke-dasharray="4"/>
+                        <rect x="310" y="130" width="60" height="80" rx="4" fill="#e2e8f0" transform="rotate(15 310 130)" stroke="#94a3b8" stroke-dasharray="4"/>
+                        <text x="200" y="245" font-family="'Plus Jakarta Sans', sans-serif" font-size="15" font-weight="bold" fill="#991b1b" text-anchor="middle">ẢO GIÁC AI (HALLUCINATION)</text>
+                        <text x="200" y="268" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#ef4444" text-anchor="middle">Bịa đặt trích dẫn học thuật giả mạo</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="gem-speaker">
+                <span class="gem-speaker-label"><i class="fa-solid fa-microphone"></i> Lời diễn giả:</span>
+                <p>"Trong nghiên cứu học thuật, trung thực là tối thượng. Một nguồn trích dẫn giả đồng nghĩa với việc bài báo của các em có giá trị bằng KHÔNG. Giảng viên chỉ cần check 1 giây là phát hiện ra ngay!"</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: PIPELINE 5 BƯỚC ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-diagram-project"></i> Giải pháp: Dòng chảy đa bước (The Pipeline)</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">
+                Tận dụng tối đa Gemini miễn phí bằng cách chia nhỏ khối lượng công việc thành 5 Giai đoạn một chiều tuần tự:
+            </p>
+            <div class="gem-grid-5">
+                <div class="gem-pipeline-card" style="border-top: 4px solid var(--brand-primary);">
+                    <div>
+                        <span class="step-label" style="color: var(--brand-primary);">GĐ 1</span>
+                        <h4>Định Vị Đề Tài</h4>
+                        <p>Mổ xẻ hướng đi, tìm kẽ hở nghiên cứu (Gaps).</p>
+                    </div>
+                    <div class="step-icon" style="color: var(--brand-primary);"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div class="gem-pipeline-card" style="border-top: 4px solid var(--brand-teal);">
+                    <div>
+                        <span class="step-label" style="color: var(--brand-teal);">GĐ 2</span>
+                        <h4>Thư Viện Khóa</h4>
+                        <p>Nạp tài liệu thật chống bịa đặt thông tin.</p>
+                    </div>
+                    <div class="step-icon" style="color: var(--brand-teal);"><i class="fa-solid fa-lock"></i></div>
+                </div>
+                <div class="gem-pipeline-card" style="border-top: 4px solid var(--brand-gold);">
+                    <div>
+                        <span class="step-label" style="color: var(--brand-gold);">GĐ 3</span>
+                        <h4>STORM Debate</h4>
+                        <p>Giả lập tranh biện đa chiều tìm tính mới.</p>
+                    </div>
+                    <div class="step-icon" style="color: var(--brand-gold);"><i class="fa-solid fa-comments"></i></div>
+                </div>
+                <div class="gem-pipeline-card" style="border-top: 4px solid #475569;">
+                    <div>
+                        <span class="step-label" style="color: #475569;">GĐ 4</span>
+                        <h4>Viết Cuốn Chiếu</h4>
+                        <p>Triển khai từng đoạn nhỏ siêu chi tiết.</p>
+                    </div>
+                    <div class="step-icon" style="color: #475569;"><i class="fa-solid fa-pen-nib"></i></div>
+                </div>
+                <div class="gem-pipeline-card" style="border-top: 4px solid #059669;">
+                    <div>
+                        <span class="step-label" style="color: #059669;">GĐ 5</span>
+                        <h4>Khử Mùi AI</h4>
+                        <p>Thanh lọc từ sáo rỗng, chuẩn phong thái GS.</p>
+                    </div>
+                    <div class="step-icon" style="color: #059669;"><i class="fa-solid fa-check-double"></i></div>
+                </div>
+            </div>
+            <div class="gem-speaker">
+                <span class="gem-speaker-label"><i class="fa-solid fa-microphone"></i> Lời diễn giả:</span>
+                <p>"Hãy chia nhỏ để trị. Bản chất viết nghiên cứu là chuỗi các quyết định logic chặt chẽ, các em không bao giờ được phép gộp tất cả làm một lượt duy nhất!"</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: GĐ 1 PHÂN TÍCH ĐỀ TÀI ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-compass"></i> Giai đoạn 1: Phân tích đề tài chuyên sâu</h2>
+            <div class="gem-grid-12">
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--brand-primary); margin-bottom: 12px;">Xây dựng nền móng học thuật vững chãi</h3>
+                    <p style="font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+                        Trước khi bắt đầu gõ chương đầu tiên, bạn phải định hình được vị trí nghiên cứu của mình trên bản đồ học thuật toàn cầu thông qua việc tìm ra Gaps (khoảng trống).
+                    </p>
+                    <ul class="gem-check-list">
+                        <li><i class="fa-solid fa-circle-check"></i><span><strong>Tìm khoảng trống (Gaps):</strong> Đọc để xem các nghiên cứu trước đang bỏ sót khía cạnh nào.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span><strong>Tính cấp thiết:</strong> Chứng minh đề tài giải quyết vấn đề nóng hổi trong thực tiễn.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span><strong>Cố vấn Giáo sư ảo:</strong> Coi AI là cộng sự phản biện và tinh lọc câu hỏi nghiên cứu.</span></li>
+                    </ul>
+                </div>
+                <div class="gem-svg-container">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" rx="14" fill="#f0fdfa"/>
+                        <circle cx="200" cy="140" r="35" fill="#0d9488"/>
+                        <text x="200" y="145" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="12" fill="white" text-anchor="middle">ĐỀ TÀI</text>
+                        <line x1="200" y1="140" x2="100" y2="80" stroke="#0d9488" stroke-width="3"/>
+                        <line x1="200" y1="140" x2="300" y2="80" stroke="#0d9488" stroke-width="3"/>
+                        <line x1="200" y1="140" x2="200" y2="230" stroke="#0d9488" stroke-width="3"/>
+                        <circle cx="100" cy="80" r="28" fill="#1e3a8a"/>
+                        <text x="100" y="84" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11" fill="white" text-anchor="middle">Gaps</text>
+                        <circle cx="300" cy="80" r="28" fill="#1e3a8a"/>
+                        <text x="300" y="84" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11" fill="white" text-anchor="middle">SMART</text>
+                        <circle cx="200" cy="230" r="28" fill="#b45309"/>
+                        <text x="200" y="234" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="11" fill="white" text-anchor="middle">Phạm vi</text>
+                        <text x="200" y="280" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="13" fill="#0f172a" text-anchor="middle">Sơ đồ Mindmap Phân Tích Đề Tài</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="gem-speaker">
+                <span class="gem-speaker-label"><i class="fa-solid fa-microphone"></i> Lời diễn giả:</span>
+                <p>"Nếu các em định hướng sai ngay từ Giai đoạn 1, thì toàn bộ các bước viết chi tiết về sau đều vô nghĩa. Hãy bắt AI vạch ra 3 câu hỏi SMART trước tiên!"</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: PROMPT GĐ 1 ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-terminal" style="color: var(--brand-teal);"></i> Prompt GĐ 1: Khai phá khoảng trống nghiên cứu</h2>
+            <div class="gem-grid-2">
+                <div>
+                    <h3 style="font-size: 18px; font-weight: 700; color: var(--text-heading); margin-bottom: 12px;">Cách thức vận hành tối ưu</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+                        Copy toàn bộ mã lệnh bên phải, dán thẳng vào Gemini hoặc ChatGPT bản miễn phí để thiết lập vai trò Giáo sư cố vấn.
+                    </p>
+                    <div class="gem-info-box teal">
+                        <p class="info-label" style="color: #0f766e;">💡 Hướng dẫn tùy biến:</p>
+                        <p>Hãy thay dòng chữ <code>[Tên đề tài sơ bộ]</code> thành ý tưởng nghiên cứu cụ thể của bạn trước khi gửi lệnh.</p>
+                    </div>
+                    <div class="gem-output-box">
+                        <span class="label">Mục tiêu đầu ra:</span>
+                        <p>Sở hữu 3 câu hỏi nghiên cứu SMART định hình sườn bài.</p>
+                    </div>
+                </div>
+                <div class="gem-prompt-box">
+                    <div class="gem-prompt-header">
+                        <span class="gem-prompt-tag indigo">PROMPT ĐỊNH VỊ ĐỀ TÀI</span>
+                        <button class="gem-copy-btn" onclick="gemCopy('prompt-1', this)"><i class="fa-regular fa-copy"></i> Sao chép</button>
+                    </div>
+                    <pre class="gem-prompt-pre" id="prompt-1">Bạn là một Giáo sư hướng dẫn nghiên cứu khoa học với 30 năm kinh nghiệm. Tôi muốn nghiên cứu về đề tài: "[Điền tên đề tài sơ bộ của bạn vào đây]". 
+
+Trước khi viết, tôi cần bạn phân tích đề tài này giúp tôi theo các yêu cầu sau:
+1. Tính cấp thiết của đề tài này (cả về mặt lý luận và thực tiễn)?
+2. Đâu là những khoảng trống nghiên cứu (Research Gaps) hiện tại liên quan đến đề tài này mà các nghiên cứu trước đó thường bỏ qua hoặc chưa giải quyết triệt để?
+3. Hãy đề xuất 3 câu hỏi nghiên cứu (SMART Research Questions) sắc bén nhất để tôi tập trung giải quyết.
+4. Hãy định rõ phạm vi nghiên cứu (không gian, thời gian, đối tượng) tối ưu nhất cho đề tài này.
+
+Lưu ý: Hãy viết bằng văn phong khoa học, nghiêm túc, gãy gọn, không dùng từ ngữ sáo rỗng.</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: GĐ 2 THƯ VIỆN KHÓA ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-shield-halved" style="color: var(--brand-teal);"></i> Giai đoạn 2: Cơ chế "Thư viện Khóa" chống bịa nguồn</h2>
+            <div class="gem-grid-12">
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 700; color: #0f766e; margin-bottom: 12px;">Tạo "Lá chắn sự thật" bảo vệ bài viết</h3>
+                    <p style="font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+                        Cản trở triệt để tình trạng AI tự chế tài liệu tham khảo bằng cách khóa chặt vùng dữ liệu tri thức mà nó được phép truy cập.
+                    </p>
+                    <div class="gem-step-list">
+                        <div class="gem-step-item">
+                            <span class="gem-step-num">1</span>
+                            <div><strong>Tìm nguồn thật:</strong> Lên Google Scholar copy Tên, Tác giả, Năm, Abstract của bài báo thật.</div>
+                        </div>
+                        <div class="gem-step-item">
+                            <span class="gem-step-num">2</span>
+                            <div><strong>Thiết lập Thư viện:</strong> Gom 10 - 15 nguồn thật này vào một file tài liệu nạp trực tiếp.</div>
+                        </div>
+                        <div class="gem-step-item">
+                            <span class="gem-step-num">3</span>
+                            <div><strong>Khóa AI:</strong> Buộc AI cam kết trích dẫn APA 7, cấm sử dụng bất cứ nguồn ngoài nào.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gem-svg-container">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" rx="14" fill="#f0f9ff"/>
+                        <path d="M 200,50 C 260,50 300,70 300,130 C 300,200 200,240 200,240 C 200,240 100,200 100,130 C 100,70 140,50 200,50 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+                        <rect x="150" y="110" width="30" height="70" rx="2" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+                        <rect x="185" y="95" width="30" height="85" rx="2" fill="#1e3a8a" stroke="#1e3b8b" stroke-width="2"/>
+                        <rect x="220" y="120" width="30" height="60" rx="2" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                        <rect x="170" y="140" width="60" height="45" rx="6" fill="#0f172a"/>
+                        <path d="M 180,140 L 180,125 C 180,110 220,110 220,125 L 220,140" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="200" cy="162" r="5" fill="white"/>
+                        <circle cx="120" cy="100" r="12" fill="#22c55e"/>
+                        <path d="M 115,100 L 118,103 L 125,96" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="280" cy="160" r="12" fill="#22c55e"/>
+                        <path d="M 275,160 L 278,163 L 285,156" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <text x="200" y="275" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" font-size="14" fill="#0369a1" text-anchor="middle">Lá Chắn Học Thuật "Locked Library"</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="gem-speaker">
+                <span class="gem-speaker-label"><i class="fa-solid fa-microphone"></i> Lời diễn giả:</span>
+                <p>"Khi các em áp dụng cơ chế 'Thư viện Khóa', các em sẽ ép Gemini hoạt động trong kỷ luật thép. Bài báo của các em sẽ an toàn tuyệt đối trước mọi sự thẩm định từ hội đồng khoa học."</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: PROMPT GĐ 2 ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-lock text-amber"></i> Prompt GĐ 2: Áp đặt Thư viện Khóa tiêu chuẩn</h2>
+            <div class="gem-grid-2">
+                <div>
+                    <h3 style="font-size: 18px; font-weight: 700; color: var(--text-heading); margin-bottom: 12px;">Mệnh lệnh ràng buộc học thuật</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+                        Hãy sử dụng câu lệnh đặc thù này khi bắt đầu yêu cầu Gemini viết một phần mục tiêu cụ thể nào đó (Ví dụ: Tổng quan lý thuyết).
+                    </p>
+                    <div class="gem-info-box amber">
+                        <p class="info-label" style="color: #92400e;">⚠️ Ràng buộc cốt tử:</p>
+                        <p>Nếu luận điểm không có nguồn tham khảo đối ứng thật, AI phải tự luận giải bằng tư duy cá nhân chứ tuyệt đối không được tự chế nguồn ma.</p>
+                    </div>
+                    <div class="gem-output-box">
+                        <span class="label" style="color: #78350f;">Mức độ tin cậy:</span>
+                        <p style="color: #059669; font-weight: 700;">Đạt chuẩn 100% trích dẫn xác thực thực tế.</p>
+                    </div>
+                </div>
+                <div class="gem-prompt-box">
+                    <div class="gem-prompt-header">
+                        <span class="gem-prompt-tag amber">PROMPT THƯ VIỆN KHÓA</span>
+                        <button class="gem-copy-btn" onclick="gemCopy('prompt-2', this)"><i class="fa-regular fa-copy"></i> Sao chép</button>
+                    </div>
+                    <pre class="gem-prompt-pre" id="prompt-2">Cảnh báo quan trọng: Bạn đang đóng vai trò là một nhà viết bài báo khoa học chuẩn mực. Nhiệm vụ của bạn là viết một phần nội dung học thuật dựa trên đề tài nghiên cứu đã xác định. 
+
+Tuy nhiên, bạn PHẢI tuân thủ nghiêm ngặt quy tắc "THƯ VIỆN KHÓA" (Locked Library) sau đây để chống trích dẫn ảo (Hallucination):
+
+=== DANH SÁCH THƯ VIỆN KHÓA (CHỈ ĐƯỢC PHÉP TRÍCH DẪN NGUỒN TỪ ĐÂY) ===
+[Nguồn 1]: Nguyễn, V. A. (2022). Tác động của AI đến giáo dục đại học tại Việt Nam. Tạp chí Khoa học Giáo dục, 15(2), 45-52.
+[Nguồn 2]: Smith, J., & Jones, M. (2021). The digital revolution in higher education. Journal of Educational Technology, 38(4), 112-125.
+[Nguồn 3]: [Các em tự copy thêm thông tin các tài liệu thật khác vào đây...]
+====================================================================
+
+QUY TẮC BẮT BUỘC:
+1. Chỉ được phép đưa ra các lập luận dựa trên thông tin thực tế từ danh sách "Thư viện Khóa" ở trên.
+2. MỌI khẳng định khoa học phải được trích dẫn nguồn cụ thể ngay trong câu viết (inline citation) theo chuẩn APA 7. Ví dụ: (Nguyễn, 2022) hoặc Smith và Jones (2021).
+3. TUYỆT ĐỐI KHÔNG tự bịa ra bất kỳ tác giả, năm xuất bản, số liệu hoặc tên tài liệu nào khác ngoài danh sách trên.
+4. Nếu một luận điểm không có nguồn hỗ trợ trong thư viện trên, hãy diễn đạt dưới dạng lập luận của cá nhân bạn bằng cách viết: "Tác giả lập luận rằng..." hoặc "Theo quan điểm của tác giả,..." và KHÔNG được gán nguồn trích dẫn ma cho nó.
+
+Hãy xác nhận bạn đã hiểu rõ quy tắc này bằng cách tóm tắt lại danh sách Thư viện Khóa trên trước khi chúng ta tiến hành viết.</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: GĐ 3 STORM ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-users-viewfinder"></i> Giai đoạn 3: Kỹ thuật STORM - Bàn tròn chuyên gia</h2>
+            <div class="gem-grid-12">
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--brand-primary); margin-bottom: 12px;">Tránh tư duy một chiều, hời hợt</h3>
+                    <p style="font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+                        Sự khác biệt của bài báo chuẩn Scopus Q1 nằm ở <strong>tư duy biện chứng đa chiều (Critical Thinking)</strong> chứ không chỉ liệt kê ý kiến một cách thụ động.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div class="gem-expert-card expert-a">
+                            <strong>👨‍⚖️ Giáo sư A (Thực tiễn):</strong> Phân tích khó khăn thi hành thực địa, các rào cản tài chính và con người.
+                        </div>
+                        <div class="gem-expert-card expert-b">
+                            <strong>📚 Giáo sư B (Lý luận):</strong> Đòi hỏi tính nhất quán vĩ mô, các cấu trúc định nghĩa chặt chẽ và chính sách.
+                        </div>
+                        <div class="gem-expert-card expert-c">
+                            <strong>🌏 Giáo sư C (Quốc tế):</strong> Đối chiếu so sánh kinh nghiệm nước ngoài và chuyển giao sang thực tế bản địa.
+                        </div>
+                    </div>
+                </div>
+                <div class="gem-svg-container">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" rx="14" fill="#fef3c7"/>
+                        <ellipse cx="200" cy="150" rx="110" ry="55" fill="#f59e0b" stroke="#d97706" stroke-width="4"/>
+                        <ellipse cx="200" cy="150" rx="90" ry="40" fill="#fffbeb"/>
+                        <path d="M 120,100 Q 200,120 280,100" fill="none" stroke="#d97706" stroke-dasharray="4" stroke-width="2"/>
+                        <path d="M 120,100 Q 200,170 200,210" fill="none" stroke="#d97706" stroke-dasharray="4" stroke-width="2"/>
+                        <path d="M 280,100 Q 200,170 200,210" fill="none" stroke="#d97706" stroke-dasharray="4" stroke-width="2"/>
+                        <circle cx="120" cy="100" r="26" fill="#1e3a8a"/>
+                        <text x="120" y="104" font-family="sans-serif" font-size="14" fill="white" font-weight="bold" text-anchor="middle">👨‍⚖️</text>
+                        <text x="120" y="142" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">GS. A (Thực tiễn)</text>
+                        <circle cx="280" cy="100" r="26" fill="#0d9488"/>
+                        <text x="280" y="104" font-family="sans-serif" font-size="14" fill="white" font-weight="bold" text-anchor="middle">📚</text>
+                        <text x="280" y="142" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#0d9488" text-anchor="middle">GS. B (Lý luận)</text>
+                        <circle cx="200" cy="210" r="26" fill="#b45309"/>
+                        <text x="200" y="214" font-family="sans-serif" font-size="14" fill="white" font-weight="bold" text-anchor="middle">🌏</text>
+                        <text x="200" y="250" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#b45309" text-anchor="middle">GS. C (Quốc tế)</text>
+                        <rect x="160" y="135" width="80" height="28" rx="14" fill="#ef4444"/>
+                        <text x="200" y="153" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="bold" fill="white" text-anchor="middle">STORM</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="gem-speaker">
+                <span class="gem-speaker-label"><i class="fa-solid fa-microphone"></i> Lời diễn giả:</span>
+                <p>"Khi cho 3 Giáo sư ảo này tự đối thoại phản biện trực tiếp, các em sẽ khai thác được những 'mỏ vàng' góc nhìn độc đáo, nâng tầm chất lượng tiểu luận/bài nghiên cứu lên vượt bậc."</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: PROMPT GĐ 3 ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-comments" style="color: var(--brand-teal);"></i> Prompt GĐ 3: Kích hoạt tranh luận STORM</h2>
+            <div class="gem-grid-2">
+                <div>
+                    <h3 style="font-size: 18px; font-weight: 700; color: var(--text-heading); margin-bottom: 12px;">Tự động tìm kiếm "Novelty"</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+                        Hãy nạp câu lệnh bàn tròn STORM này sau khi các em đã có sườn câu hỏi nghiên cứu chính từ Giai đoạn 1.
+                    </p>
+                    <div class="gem-info-box indigo">
+                        <p class="info-label" style="color: var(--brand-primary);">💡 Kết quả mong đợi:</p>
+                        <p>AI sẽ tự tổng hợp ra 3 điểm mấu chốt đột phá (Discovery Notes) để bạn đưa thẳng vào mục Thảo luận (Discussion) của bài viết.</p>
+                    </div>
+                    <div class="gem-output-box">
+                        <span class="label" style="color: var(--brand-primary);">Phương pháp AI nâng cao:</span>
+                        <p>Simulated Expert Roundtable</p>
+                    </div>
+                </div>
+                <div class="gem-prompt-box">
+                    <div class="gem-prompt-header">
+                        <span class="gem-prompt-tag indigo">PROMPT TRANH LUẬN STORM</span>
+                        <button class="gem-copy-btn" onclick="gemCopy('prompt-3', this)"><i class="fa-regular fa-copy"></i> Sao chép</button>
+                    </div>
+                    <pre class="gem-prompt-pre" id="prompt-3">Hãy mô phỏng một buổi hội thảo bàn tròn học thuật chuyên sâu bàn về đề tài nghiên cứu của tôi. Bạn sẽ đóng vai 3 học giả độc lập với các góc nhìn đối thoại và phản biện trực tiếp với nhau:
+
+1. 👨‍⚖️ Giáo sư A (Góc nhìn Thực tiễn): Luôn tập trung vào khó khăn thực thi, dữ liệu thực tế tại thực địa và các trở ngại hành chính/con người.
+2. 📚 Giáo sư B (Góc nhìn Lý luận & Chính sách): Luôn đòi hỏi sự chặt chẽ về khung lý thuyết nền tảng, tính nhất quán hệ thống của chính sách và mô hình vĩ mô.
+3. 🌏 Giáo sư C (Góc nhìn So sánh Quốc tế): Chuyên gia đối chiếu kinh nghiệm ngoại bang, phân tích các mô hình thành công/thất bại từ các nước phát triển để rút ra bài học chuyển giao chính sách.
+
+Nhiệm vụ của bạn:
+- Hãy viết cuộc tranh luận giữa 3 giáo sư này về vấn đề nghiên cứu của tôi: "[Điền câu hỏi nghiên cứu chính vào đây]".
+- Mỗi giáo sư phải đưa ra những lập luận sắc bén dài khoảng 150 từ chống lại hoặc bổ sung cho ý kiến của người trước.
+- Sau cuộc tranh luận, hãy tổng hợp lại 3 "Luận điểm đột phá" (Discovery Notes) có giá trị nhất mà tôi có thể đưa vào bài viết để tạo tính mới (Novelty).
+- Tránh văn phong trò chuyện thông thường, hãy viết bằng ngôn ngữ học thuật chuyên sâu chuẩn mực.</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: DE-AI WORDING MATRIX ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-spell-check" style="color: var(--brand-teal);"></i> Giai đoạn 5: Khử mùi văn phong AI (De-AI Wording)</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+                Dấu vết văn phong của AI (AI fingerprints) rất dễ bị phát hiện bởi turnitin hoặc các giảng viên có thâm niên. Hãy thanh lọc bài viết theo bảng đối chiếu sau:
+            </p>
+            <div class="gem-table-wrapper">
+                <table class="gem-table">
+                    <thead class="bg-teal">
+                        <tr>
+                            <th style="width: 30%;">Từ khóa "chết chóc" AI hay dùng</th>
+                            <th style="width: 35%;">Nguyên tắc tinh chỉnh học thuật</th>
+                            <th style="width: 35%;">Cách viết chính quy chuẩn Giáo sư</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 600; color: #dc2626;"><em>Tiếng Việt:</em> Đóng vai trò then chốt, không thể phủ nhận, bối cảnh toàn cầu hóa, vô cùng quan trọng...</td>
+                            <td>Loại bỏ hoàn toàn các trạng từ nhấn mạnh cảm tính và cấu trúc câu phóng đại.</td>
+                            <td style="font-weight: 600; color: #065f46;">Nêu rõ bằng chứng thực nghiệm: <em>"Dữ liệu chỉ ra...", "Nghiên cứu chứng minh..."</em></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600; color: #dc2626;"><em>Tiếng Anh:</em> delve, testament, pivotal, multifaceted, underscore, tapestry, foster...</td>
+                            <td>Thay bằng các động từ hành động học thuật khách quan, có cường độ nghĩa gãy gọn.</td>
+                            <td style="font-weight: 600; color: #065f46;">Sử dụng các từ: <em>examine, analyze, show, outline, demonstrate, illustrate.</em></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600; color: #dc2626;">Cấu trúc đoạn chằn chặn đều đặn, luôn dùng từ nối sáo rỗng: <em>Moreover, Furthermore, In conclusion...</em></td>
+                            <td>Xen kẽ câu phân tích sâu (25-35 từ) với câu khẳng định ngắn (8-15 từ).</td>
+                            <td style="font-weight: 600; color: #065f46;">Tạo mạch liên kết tự nhiên bằng chính dòng chảy logic của lập luận nội tại.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="gem-speaker">
+                <span class="gem-speaker-label"><i class="fa-solid fa-microphone"></i> Lời diễn giả:</span>
+                <p>"Lối viết của các nhà khoa học thực thụ là khô khan, gãy gọn, tập trung thẳng vào số liệu thực và bằng chứng pháp lý chứ không vẽ hoa văn mỹ từ!"</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 12: PROMPTS GĐ 5 ==================== -->
+        <section class="gem-section">
+            <h2 class="gem-title"><i class="fa-solid fa-square-poll-vertical" style="color: var(--brand-teal);"></i> Prompt GĐ 5: Bộ đôi tinh lọc & Phản biện độc lập</h2>
+            <div class="gem-grid-2">
+                <!-- Prompt 5a: De-AI -->
+                <div>
+                    <h3 style="font-size: 14px; font-weight: 700; color: #0f766e; margin-bottom: 8px;"><i class="fa-solid fa-filter"></i> 1. Phễu Khử Văn Phong AI</h3>
+                    <div class="gem-prompt-box" style="font-size: 12px; max-height: 320px;">
+                        <div class="gem-prompt-header">
+                            <span class="gem-prompt-tag teal">DE-AI WORDING</span>
+                            <button class="gem-copy-btn" onclick="gemCopy('prompt-4', this)" style="font-size: 10px;"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre class="gem-prompt-pre" style="font-size: 11px;" id="prompt-4">Bạn là một biên tập viên học thuật chuyên nghiệp của tạp chí khoa học Q1 ISI/Scopus. Hãy biên tập và viết lại đoạn văn thô dưới đây của tôi để khử hoàn toàn "văn phong AI" (De-AI Wording) theo các quy tắc nghiêm ngặt sau:
+
+1. TUYỆT ĐỐI CẤM sử dụng các từ ngữ AI đặc trưng sau đây:
+   - Tiếng Anh: delve, testament, pivotal, multifaceted, underscore, tapestry, foster, bolster, vibrant, nuanced.
+   - Tiếng Việt: đóng vai trò then chốt, không thể phủ nhận, trong bối cảnh toàn cầu hóa, vô cùng quan trọng, là nền tảng vững chắc, rõ ràng là, đáng chú ý.
+2. Hãy viết bằng câu chủ động (70% chủ động, 30% bị động).
+3. Đa dạng hóa cấu trúc đoạn văn: Xen kẽ câu dài phân tích phức tạp (25-35 từ) với các câu ngắn khẳng định (8-15 từ) để tạo nhịp điệu đọc tự nhiên của con người.
+4. CẤM sử dụng các từ nối máy móc kiểu robot ở đầu câu (Tuy nhiên, Hơn nữa, Mặt khác, Thêm vào đó) một cách liên tục. Hãy chuyển ý tự nhiên bằng logic của lập luận.
+5. Viết bằng giọng văn chính luận hành chính của Việt Nam: Nghiêm túc, khô khan, chính xác, gãy gọn, tập trung thẳng vào bằng chứng pháp lý và số liệu.
+
+=== ĐOẠN VĂN THÔ CẦN BIÊN TẬP ===
+[Dán đoạn văn thô do Gemini viết ở bước trước vào đây]</pre>
+                    </div>
+                </div>
+                <!-- Prompt 5b: Peer Review -->
+                <div>
+                    <h3 style="font-size: 14px; font-weight: 700; color: #92400e; margin-bottom: 8px;"><i class="fa-solid fa-gavel"></i> 2. Phản Biện Độc Lập ISI/Scopus</h3>
+                    <div class="gem-prompt-box" style="font-size: 12px; max-height: 320px;">
+                        <div class="gem-prompt-header">
+                            <span class="gem-prompt-tag amber">PEER REVIEWER</span>
+                            <button class="gem-copy-btn" onclick="gemCopy('prompt-5', this)" style="font-size: 10px;"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre class="gem-prompt-pre" style="font-size: 11px;" id="prompt-5">Bạn là một Phản biện học thuật (Peer Reviewer) vô cùng khó tính và khắt khe của một tạp chí khoa học quốc tế uy tín. Hãy đọc bản thảo bài nghiên cứu của tôi dưới đây và đưa ra đánh giá phản biện trung thực, gay gắt nhưng mang tính xây dựng:
+
+=== BẢN THẢO BÀI NGHIÊN CỨU CỦA TÔI ===
+[Dán toàn bộ hoặc một phần bài viết của bạn vào đây]
+=======================================
+
+Hãy đánh giá và chấm điểm (thang điểm từ 1-10) trên 3 khía cạnh:
+1. Phương pháp luận (Methodology): Có lỗ hổng logic hay thiếu sót dữ liệu nào không?
+2. Tính mới và Đóng góp khoa học (Novelty): Bài viết này có thực sự đóng góp giá trị mới hay chỉ là xào nấu lại ý tưởng cũ?
+3. Cấu trúc lập luận và Trích dẫn (Structure & Citations): Các trích dẫn có logic và đáng tin cậy không?
+
+Hãy liệt kê rõ ràng dưới dạng gạch đầu dòng các "Điểm yếu cốt tử" tôi cần chỉnh sửa và hướng dẫn tôi cách khắc phục cụ thể cho từng điểm yếu đó.</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 13: CONCLUSION ==================== -->
+        <section class="gem-download-cta">
+            <div class="cta-icon" style="animation: gem-bounce 2s ease-in-out infinite;">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <h2>AI LÀ CO-PILOT, BẠN MỚI LÀ PILOT!</h2>
+            <p class="cta-quote">
+                "Công nghệ được thiết kế để giải phóng sức lao động trí óc, chứ không phải để thay thế hoàn toàn bộ não và khát vọng đi tìm chân lý của bạn."
+            </p>
+            <p class="cta-author">— <strong>Tiến sĩ Nguyễn Thành Tô</strong></p>
+            <a href="/assets/tai-lieu-gemini-drto.pdf" download class="gem-btn-download-large">
+                <i class="fa-solid fa-download"></i>
+                Tải Toàn Bộ Tài Liệu (PDF)
+            </a>
+        </section>
+
+        <!-- Footer credit -->
+        <div class="gem-footer">
+            <p>Tài liệu được biên soạn bởi <strong>TS. Nguyễn Thành Tô</strong> &bull; Hỗ trợ kỹ thuật bởi <a href="/">VinCode</a> &bull; © 2026</p>
+        </div>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div class="gem-toast" id="gem-toast">
+        <i class="fa-solid fa-circle-check"></i> Đã sao chép prompt học thuật thành công!
+    </div>
+
+    <script>
+        // ===== Copy to Clipboard =====
+        function gemCopy(sourceId, btnEl) {
+            const el = document.getElementById(sourceId);
+            if (!el) return;
+            const text = el.innerText;
+
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, 99999);
+
+            try {
+                const ok = document.execCommand('copy');
+                if (ok) {
+                    // Toast
+                    const toast = document.getElementById('gem-toast');
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 2500);
+                    // Button feedback
+                    const original = btnEl.innerHTML;
+                    btnEl.innerHTML = '<i class="fa-solid fa-check" style="color: #059669;"></i> Đã chép!';
+                    btnEl.classList.add('copied');
+                    setTimeout(() => {
+                        btnEl.innerHTML = original;
+                        btnEl.classList.remove('copied');
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+
+            document.body.removeChild(temp);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1060 @@
+/* ====================================================================
+   TAI LIEU GEMINI DR.TO - Premium Light Theme
+   Matching giaodienmau.html design system
+   ==================================================================== */
+
+:root {
+    --bg-page: #f1f5f9;
+    --bg-white: #ffffff;
+    --bg-accent: #f8fafc;
+    --text-main: #334155;
+    --text-heading: #0f172a;
+    --text-muted: #64748b;
+    --brand-primary: #1e3a8a;
+    --brand-teal: #0d9488;
+    --brand-gold: #b45309;
+    --border-color: #e2e8f0;
+    --border-light: #f1f5f9;
+    --shadow-sm: 0 4px 6px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ========= Page ========= */
+.gemini-page {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.gemini-page *, .gemini-page *::before, .gemini-page *::after {
+    box-sizing: border-box;
+}
+
+.gem-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ========= Download Banner (Sticky Top) ========= */
+.gem-download-banner {
+    background: linear-gradient(135deg, var(--brand-primary), #1e40af);
+    color: white;
+    padding: 14px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.gem-download-banner .gem-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gem-download-banner-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gem-download-banner-text i {
+    font-size: 18px;
+    color: #fbbf24;
+}
+
+.gem-btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: white;
+    color: var(--brand-primary);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 0.5px;
+}
+
+.gem-btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ========= Hero ========= */
+.gem-hero {
+    background: linear-gradient(to bottom right, white, #f8fafc, rgba(240, 253, 250, 0.2));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    padding: 60px 50px;
+    margin: 32px auto;
+    max-width: 1280px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.gem-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-teal), var(--brand-gold));
+}
+
+.gem-hero-badge {
+    display: inline-block;
+    background-color: #f0fdfa;
+    color: #115e59;
+    border: 1px solid #99f6e4;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.gem-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    color: var(--text-heading);
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.gem-hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-style: italic;
+    color: var(--brand-gold);
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+.gem-hero-divider {
+    width: 64px;
+    height: 4px;
+    background: var(--brand-teal);
+    border-radius: 4px;
+    margin: 0 auto 24px;
+}
+
+.gem-hero-meta p {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 6px;
+}
+
+.gem-hero-meta span {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-accent);
+    border: 1px solid var(--border-color);
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+/* ========= Section Wrapper (slide-like cards) ========= */
+.gem-section {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    padding: 40px 50px;
+    margin: 0 auto 32px;
+    max-width: 1280px;
+    position: relative;
+    overflow: hidden;
+}
+
+.gem-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-teal), var(--brand-gold));
+    z-index: 1;
+}
+
+/* ========= Section Title ========= */
+.gem-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 12px;
+}
+
+.gem-title i {
+    color: var(--brand-teal);
+    font-size: 22px;
+}
+
+.gem-title i.text-amber {
+    color: var(--brand-gold);
+}
+
+.gem-title i.text-indigo {
+    color: var(--brand-primary);
+}
+
+/* ========= Card ========= */
+.gem-card {
+    background-color: var(--bg-accent);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.gem-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+/* ========= Prompt Box ========= */
+.gem-prompt-box {
+    background-color: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: #1e293b;
+    line-height: 1.6;
+    max-height: 380px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.gem-prompt-box::-webkit-scrollbar {
+    width: 6px;
+}
+.gem-prompt-box::-webkit-scrollbar-track {
+    background: var(--border-light);
+    border-radius: 4px;
+}
+.gem-prompt-box::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.gem-prompt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.gem-prompt-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: white;
+}
+
+.gem-prompt-tag.indigo { background: var(--brand-primary); }
+.gem-prompt-tag.amber { background: var(--brand-gold); }
+.gem-prompt-tag.teal { background: var(--brand-teal); }
+
+.gem-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.gem-copy-btn:hover {
+    background: var(--bg-accent);
+    color: var(--text-heading);
+    border-color: #cbd5e1;
+}
+
+.gem-copy-btn.copied {
+    border-color: #10b981;
+    color: #059669;
+    background: #ecfdf5;
+}
+
+.gem-prompt-pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--text-heading);
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ========= Grid layouts ========= */
+.gem-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.gem-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.gem-grid-12 {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 32px;
+    align-items: center;
+}
+
+/* ========= Pipeline Card (5-step) ========= */
+.gem-pipeline-card {
+    background-color: var(--bg-accent);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+}
+
+.gem-pipeline-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+.gem-pipeline-card .step-label {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.gem-pipeline-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin: 4px 0 6px;
+}
+
+.gem-pipeline-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.gem-pipeline-card .step-icon {
+    text-align: right;
+    font-size: 20px;
+    margin-top: auto;
+}
+
+/* ========= Info boxes ========= */
+.gem-info-box {
+    border-left: 4px solid;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.gem-info-box.teal {
+    background: rgba(240, 253, 250, 0.7);
+    border-color: var(--brand-teal);
+}
+
+.gem-info-box.amber {
+    background: rgba(255, 251, 235, 0.7);
+    border-color: var(--brand-gold);
+}
+
+.gem-info-box.indigo {
+    background: rgba(238, 242, 255, 0.7);
+    border-color: var(--brand-primary);
+}
+
+.gem-info-box .info-label {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.gem-info-box p {
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.gem-info-box code {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+}
+
+/* ========= Output box ========= */
+.gem-output-box {
+    background: var(--bg-accent);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+}
+
+.gem-output-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.gem-output-box p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 4px 0 0;
+}
+
+/* ========= SVG Container ========= */
+.gem-svg-container {
+    filter: drop-shadow(0 10px 15px rgba(15, 23, 42, 0.05));
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: white;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    min-height: 260px;
+}
+
+.gem-svg-container:hover {
+    transform: scale(1.02);
+}
+
+.gem-svg-container svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ========= Speaker Box ========= */
+.gem-speaker {
+    margin-top: 20px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 16px;
+}
+
+.gem-speaker-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-teal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.gem-speaker-label i {
+    margin-right: 4px;
+}
+
+.gem-speaker p {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.6;
+}
+
+/* ========= Table ========= */
+.gem-table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.gem-table {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+    background: white;
+    font-size: 13px;
+}
+
+.gem-table thead tr {
+    color: white;
+    font-size: 12px;
+}
+
+.gem-table thead.bg-indigo tr { background: var(--brand-primary); }
+.gem-table thead.bg-teal tr { background: #134e4a; }
+
+.gem-table th {
+    padding: 14px 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gem-table td {
+    padding: 12px 16px;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.gem-table tbody tr:hover {
+    background: var(--bg-accent);
+}
+
+/* ========= Step list (numbered) ========= */
+.gem-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gem-step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(240, 253, 250, 0.5);
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccfbf1;
+    font-size: 13px;
+}
+
+.gem-step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--brand-teal);
+    color: white;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* ========= Expert debate cards ========= */
+.gem-expert-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: var(--shadow-sm);
+}
+
+.gem-expert-card.expert-a { border-left: 4px solid var(--brand-primary); }
+.gem-expert-card.expert-b { border-left: 4px solid var(--brand-teal); }
+.gem-expert-card.expert-c { border-left: 4px solid var(--brand-gold); }
+
+/* ========= Bullet list ========= */
+.gem-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.gem-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.gem-check-list li i {
+    color: var(--brand-teal);
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+/* ========= Error list ========= */
+.gem-error-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(254, 242, 242, 0.5);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    margin-bottom: 10px;
+}
+
+.gem-error-item i {
+    color: #dc2626;
+    font-size: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.gem-error-item h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #991b1b;
+    margin-bottom: 2px;
+}
+
+.gem-error-item p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ========= Tag badges ========= */
+.gem-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gem-badge.amber {
+    background: #fffbeb;
+    color: var(--brand-gold);
+    border: 1px solid #fde68a;
+}
+
+.gem-badge.teal {
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+}
+
+.gem-badge.indigo {
+    background: #eef2ff;
+    color: var(--brand-primary);
+    border: 1px solid #c7d2fe;
+}
+
+/* ========= Download CTA Section ========= */
+.gem-download-cta {
+    background: linear-gradient(to bottom right, white, #f8fafc, rgba(240, 253, 250, 0.2));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    padding: 48px;
+    margin: 0 auto 32px;
+    max-width: 1280px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.gem-download-cta::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-teal), var(--brand-gold));
+}
+
+.gem-download-cta .cta-icon {
+    font-size: 42px;
+    color: var(--brand-gold);
+    margin-bottom: 16px;
+    animation: gem-float 3s ease-in-out infinite;
+}
+
+.gem-download-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--text-heading);
+    margin-bottom: 12px;
+}
+
+.gem-download-cta .cta-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--brand-teal);
+    max-width: 650px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+}
+
+.gem-download-cta .cta-author {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.gem-btn-download-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--brand-primary), #2563eb);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 8px 24px rgba(30, 58, 138, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.gem-btn-download-large:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(30, 58, 138, 0.4);
+}
+
+/* ========= Footer credit ========= */
+.gem-footer {
+    text-align: center;
+    padding: 24px 0 32px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.gem-footer a {
+    color: var(--brand-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gem-footer a:hover {
+    color: var(--brand-teal);
+}
+
+/* ========= Toast ========= */
+.gem-toast {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background-color: #10b981;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition);
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gem-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========= Animations ========= */
+@keyframes gem-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes gem-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* ========= Responsive ========= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .gem-grid-5 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .gem-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .gem-grid-12 {
+        grid-template-columns: 1fr;
+    }
+    .gem-section, .gem-hero, .gem-download-cta {
+        padding: 28px 24px;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+    .gem-svg-container {
+        min-height: 200px;
+    }
+}
+
+/* Mobile landscape / small tablet */
+@media (max-width: 768px) {
+    .gem-grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .gem-download-banner .gem-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .gem-download-banner-text {
+        font-size: 12px;
+    }
+    .gem-download-banner-text span {
+        display: none;
+    }
+    .gem-download-banner-text::after {
+        content: 'Tài Liệu Đào Tạo Gemini — TS. Nguyễn Thành Tô';
+        font-size: 12px;
+    }
+    .gem-btn-download {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 20px;
+    }
+    .gem-title {
+        font-size: 18px;
+        gap: 8px;
+    }
+    .gem-title i {
+        font-size: 18px;
+    }
+    .gem-table {
+        font-size: 11px;
+    }
+    .gem-table th, .gem-table td {
+        padding: 8px 10px;
+    }
+    .gem-prompt-box {
+        max-height: 300px;
+        padding: 14px;
+    }
+    .gem-prompt-pre {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+    .gem-hero {
+        padding: 32px 20px;
+        margin: 16px;
+    }
+    .gem-hero h1 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+    .gem-hero-subtitle {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+    .gem-hero-badge {
+        font-size: 9px;
+        padding: 5px 12px;
+        letter-spacing: 1.5px;
+        margin-bottom: 16px;
+    }
+    .gem-hero-divider {
+        margin-bottom: 16px;
+    }
+    .gem-hero-meta p {
+        font-size: 14px;
+    }
+    .gem-hero-meta span {
+        font-size: 10px;
+    }
+    .gem-section, .gem-download-cta {
+        padding: 24px 16px;
+        margin-left: 12px;
+        margin-right: 12px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+    .gem-pipeline-card {
+        padding: 14px;
+        min-height: 140px;
+    }
+    .gem-pipeline-card h4 {
+        font-size: 13px;
+    }
+    .gem-info-box {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+    .gem-check-list li {
+        font-size: 13px;
+    }
+    .gem-expert-card {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+    .gem-step-item {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+    .gem-speaker p {
+        font-size: 11px;
+    }
+    .gem-error-item {
+        padding: 10px;
+    }
+    .gem-error-item h4 {
+        font-size: 12px;
+    }
+    .gem-error-item p {
+        font-size: 11px;
+    }
+    .gem-badge {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+    .gem-download-cta {
+        padding: 32px 20px;
+    }
+    .gem-download-cta h2 {
+        font-size: 22px;
+    }
+    .gem-download-cta .cta-quote {
+        font-size: 15px;
+    }
+    .gem-download-cta .cta-icon {
+        font-size: 32px;
+    }
+    .gem-btn-download-large {
+        padding: 14px 28px;
+        font-size: 14px;
+        width: 100%;
+        justify-content: center;
+    }
+    .gem-svg-container {
+        min-height: 180px;
+        padding: 12px;
+    }
+    .gem-output-box {
+        padding: 10px;
+    }
+    .gem-copy-btn {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+    .gem-prompt-tag {
+        font-size: 8px;
+        padding: 3px 7px;
+    }
+    .gem-prompt-header {
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+    }
+    .gem-toast {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        text-align: center;
+        justify-content: center;
+        font-size: 13px;
+        padding: 10px 16px;
+    }
+    .gem-footer {
+        padding: 16px 12px 24px;
+        font-size: 11px;
+    }
+}
+
+/* Mobile portrait */
+@media (max-width: 480px) {
+    .gem-grid-5 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .gem-hero h1 {
+        font-size: 24px;
+    }
+    .gem-hero-subtitle {
+        font-size: 16px;
+    }
+    .gem-section, .gem-hero, .gem-download-cta {
+        padding: 18px 14px;
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+    main {
+        padding: 0 8px !important;
+    }
+    .gem-title {
+        font-size: 16px;
+        flex-wrap: wrap;
+    }
+    .gem-download-banner {
+        padding: 10px 0;
+    }
+    .gem-download-banner-text::after {
+        content: 'Tài Liệu Gemini Dr.Tô';
+        font-size: 11px;
+    }
+    .gem-table th, .gem-table td {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .gem-grid-5 {
+        grid-template-columns: 1fr;
+    }
+    .gem-hero h1 {
+        font-size: 22px;
+    }
+    .gem-section, .gem-hero, .gem-download-cta {
+        padding: 16px 12px;
+        margin-left: 6px;
+        margin-right: 6px;
+    }
+}
+

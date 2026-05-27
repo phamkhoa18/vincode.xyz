@@ -178,6 +178,10 @@ app.get('/about.html', (req, res) => {
     res.redirect('/about');
 });
 
+app.get('/tai-lieu-gemini-drto', (req, res) => {
+    res.render('tai-lieu-gemini', { currentPage: 'tai-lieu-gemini' });
+});
+
 // Start server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
